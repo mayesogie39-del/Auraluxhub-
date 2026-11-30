@@ -4,7 +4,9 @@ import { href } from "../lib/router.js";
 
 export default function Footer() {
   return (
-    <footer className="mt-16 bg-leaf-900 px-4 pb-28 pt-12 text-leaf-100 md:pb-12">
+    <>
+    <div className="mt-16 h-24 bg-gradient-to-b from-page to-leaf-900" aria-hidden="true" />
+    <footer className="-mt-px bg-leaf-900 px-4 pb-28 pt-2 text-leaf-100 md:pb-12">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
         <div>
           <Logo light />
@@ -28,5 +30,6 @@ export default function Footer() {
       </div>
       <p className="mx-auto mt-10 max-w-6xl border-t border-white/10 pt-6 text-center text-xs text-leaf-100/50">© {new Date().getFullYear()} Aura Luxe Hub. All rights reserved.</p>
     </footer>
+    </>
   );
 }

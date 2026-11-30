@@ -16,7 +16,7 @@ export default function Contact() {
             className="mt-4 inline-block rounded-full bg-leaf-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-leaf-600">Message us on WhatsApp</a>
         </div>
         <div className={card}>
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-100 text-brand-700"><PinIcon className="h-5 w-5" /></span>
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-leaf-100 text-leaf-900"><PinIcon className="h-5 w-5" /></span>
           <h2 className="mt-3 font-bold">Visit us</h2>
           <p className="mt-1 text-sm text-slate-500">{ADDRESS}</p>
           <a href={`https://www.google.com/maps/search/${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noreferrer"

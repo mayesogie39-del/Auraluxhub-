@@ -25,7 +25,7 @@ export default function App() {
   return (
     <>
       <Header count={cart.count} />
-      <main className="min-h-[70vh]">{page}</main>
+      <main key={path} className="min-h-[70vh] animate-page-in">{page}</main>
       <Footer />
       <BottomNav path={path} count={cart.count} />
     </>

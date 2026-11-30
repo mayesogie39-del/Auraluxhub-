@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { products } from "../data/products.js";
 import { naira, waLink } from "../lib/whatsapp.js";
 import { href } from "../lib/router.js";
-import { BackIcon } from "../components/Icons.jsx";
+import { BackIcon, CheckIcon, MinusIcon, PlusIcon, PackageIcon, ChatIcon } from "../components/Icons.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import HScroll from "../components/HScroll.jsx";
 
@@ -40,7 +40,7 @@ export default function Product({ id, onAdd }) {
       <div className="grid gap-6 md:grid-cols-2">
         <div className="overflow-hidden rounded-3xl bg-white shadow-[0_2px_14px_rgba(15,23,42,.06)] ring-1 ring-slate-100">
           <div className="aspect-square bg-leaf-50">
-            {imgOk ? <img src={product.image} alt={product.name} onError={() => setImgOk(false)} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-6xl">🧴</div>}
+            {imgOk ? <img src={product.image} alt={product.name} onError={() => setImgOk(false)} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-leaf-500"><PackageIcon className="h-16 w-16" strokeWidth={1.25} /></div>}
           </div>
         </div>
 
@@ -48,7 +48,7 @@ export default function Product({ id, onAdd }) {
           <span className="rounded-full bg-leaf-50 px-3 py-1 text-xs font-bold text-leaf-700">{product.category}</span>
           <h1 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:text-2xl">{product.name}</h1>
           {product.size && <p className="mt-1 text-sm text-slate-500">{product.size}</p>}
-          <p className="mt-4 text-3xl font-extrabold text-brand-600">{naira(product.price)}</p>
+          <p className="mt-4 text-3xl font-extrabold text-leaf-700">{naira(product.price)}</p>
 
           {product.variants.length > 0 && (
             <div className="mt-5">
@@ -66,18 +66,18 @@ export default function Product({ id, onAdd }) {
 
           <div className="mt-6 flex items-center gap-3">
             <div className="flex items-center rounded-full bg-slate-100 px-1">
-              <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease" className="h-10 w-10 text-lg font-bold text-slate-700">−</button>
+              <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease" className="grid h-10 w-10 place-items-center text-slate-700"><MinusIcon className="h-4 w-4" /></button>
               <span className="w-8 text-center font-semibold">{qty}</span>
-              <button onClick={() => setQty(qty + 1)} aria-label="Increase" className="h-10 w-10 text-lg font-bold text-slate-700">+</button>
+              <button onClick={() => setQty(qty + 1)} aria-label="Increase" className="grid h-10 w-10 place-items-center text-slate-700"><PlusIcon className="h-4 w-4" /></button>
             </div>
             <button onClick={add} className={`flex-1 rounded-full py-3.5 font-semibold text-white shadow-lg transition ${added ? "bg-slate-800" : "bg-leaf-500 shadow-leaf-500/30 hover:bg-leaf-600"}`}>
-              {added ? "Added to cart ✓" : `Add to cart · ${naira(product.price * qty)}`}
+              {added ? <span className="inline-flex items-center gap-2"><CheckIcon className="h-5 w-5" /> Added to cart</span> : `Add to cart · ${naira(product.price * qty)}`}
             </button>
           </div>
 
           <a href={waLink(`Hello Aura Luxe Hub, I'm interested in: ${product.name}${variant ? ` (${variant})` : ""} ${product.size}`.trim())} target="_blank" rel="noreferrer"
-            className="mt-3 block rounded-full border border-leaf-500 py-3 text-center text-sm font-semibold text-leaf-700 hover:bg-leaf-50">
-            Ask about this on WhatsApp
+            className="mt-3 flex items-center justify-center gap-2 rounded-full border border-leaf-500 py-3 text-center text-sm font-semibold text-leaf-700 hover:bg-leaf-50">
+            <ChatIcon className="h-4 w-4" /> Ask about this on WhatsApp
           </a>
           <a href={href("/cart")} className="mt-3 block text-center text-sm font-semibold text-slate-500 hover:text-leaf-600">Go to cart</a>
         </div>

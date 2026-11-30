@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { waLink, BUSINESS_NAME } from "../lib/whatsapp.js";
+import { StarIcon } from "../components/Icons.jsx";
 
 export default function Reviews() {
   const [name, setName] = useState("");
@@ -8,7 +9,7 @@ export default function Reviews() {
 
   const submit = (e) => {
     e.preventDefault();
-    const msg = `Review for ${BUSINESS_NAME}\nName: ${name}\nRating: ${"★".repeat(rating)}${"☆".repeat(5 - rating)} (${rating}/5)\n\n${text}`;
+    const msg = `Review for ${BUSINESS_NAME}\nName: ${name}\nRating: ${rating}/5 stars\n\n${text}`;
     window.open(waLink(msg), "_blank", "noopener");
     setName(""); setText(""); setRating(5);
   };
@@ -24,7 +25,7 @@ export default function Reviews() {
           <div className="flex items-center justify-center gap-1" role="radiogroup" aria-label="Rating">
             {[1, 2, 3, 4, 5].map((n) => (
               <button type="button" key={n} onClick={() => setRating(n)} aria-label={`${n} star${n > 1 ? "s" : ""}`}
-                className={`text-4xl transition ${n <= rating ? "text-amber-400" : "text-slate-200"}`}>★</button>
+                className={`transition ${n <= rating ? "text-leaf-500" : "text-slate-200"}`}><StarIcon className="h-9 w-9" fill="currentColor" strokeWidth={1.5} /></button>
             ))}
           </div>
           <textarea required rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="Your review"
