@@ -11,6 +11,14 @@ export default function Shop({ query }) {
   const [shown, setShown] = useState(30);
   const input = useRef(null);
   const end = useRef(null);
+  const tabs = useRef(null);
+
+  // keep the active category tab in view by moving only the tab row sideways (never the page)
+  useEffect(() => {
+    const row = tabs.current;
+    const el = row?.querySelector(`[data-cat="${CSS.escape(cat)}"]`);
+    if (row && el) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
+  }, [cat]);
 
   useEffect(() => { setCat(query.cat || "All"); setShown(30); }, [query.cat]);
   useEffect(() => { if (query.focus === "search") input.current?.focus(); }, [query.focus]);
@@ -45,9 +53,9 @@ export default function Shop({ query }) {
         <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setShown(30); }} placeholder="Search products" className="field !rounded-full !pl-11" aria-label="Search products" />
       </div>
 
-      <div className="no-scrollbar -mx-4 mt-3 flex gap-6 overflow-x-auto border-b border-line px-4">
+      <div ref={tabs} className="no-scrollbar relative -mx-4 mt-3 flex gap-6 overflow-x-auto border-b border-line px-4">
         {categories.map((c) => (
-          <button key={c} ref={(el) => { if (el && cat === c) el.scrollIntoView({ inline: "center", block: "nearest" }); }} onClick={() => { setCat(c); setShown(30); }}
+          <button key={c} data-cat={c} onClick={() => { setCat(c); setShown(30); }}
             className={`relative shrink-0 py-3 text-sm font-bold ${cat === c ? "text-ink" : "text-mute"}`}>
             {c}
             {cat === c && <span className="absolute inset-x-0 -bottom-px h-[3px] rounded-full" style={{ background: "var(--accent)" }} />}

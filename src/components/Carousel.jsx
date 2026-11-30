@@ -5,34 +5,33 @@ import { href } from "../lib/router.js";
 import { products } from "../data/products.js";
 import { CartIcon } from "./Icons.jsx";
 
-const SAVED = "lv-hero-saved-v1";
+const SAVED = "lv-hero-saved-v3";
+const REFRESH_MS = 10 * 60 * 1000; // new random products every 10 minutes
 const byId = (id) => products.find((p) => p.id === id);
 
-// Order changes every hour (seeded), wholesale always first. The list is saved so
-// the carousel paints instantly on the next open.
 function seeded(seed) {
-  let a = seed;
+  let a = seed >>> 0;
   return () => { a = (a * 1664525 + 1013904223) % 4294967296; return a / 4294967296; };
 }
 
+const TAGS = ["TRENDING NOW", "PICKED FOR YOU", "NEW", "BEST SELLER", "GLOW PICK"];
+
+// Wholesale first, then the brand slide, then a random set of products. The set changes every
+// 10 minutes (seeded by the time window) and is saved so the carousel paints instantly next time.
 function buildSlides() {
-  const hour = Math.floor(Date.now() / 3600000);
+  const bucket = Math.floor(Date.now() / REFRESH_MS);
   try {
     const raw = JSON.parse(localStorage.getItem(SAVED) || "null");
-    if (raw && raw.hour === hour && raw.v === 2) return raw.slides;
+    if (raw && raw.bucket === bucket) return raw.slides;
   } catch { /* ignore */ }
-  const rest = [
-    { key: "brand", tag: "SKINCARE & BODY CARE", title: "Your beauty, our passion", sub: "Brightening, dark-spot and barrier-care skincare.", id: "p01", to: href("/shop"), cta: "Shop now" },
-    { key: "dark", tag: "DARK-SPOT CARE", title: "Glow without the spots", sub: "Serums and toners for an even, radiant tone.", id: "p20", to: href("/shop", { cat: "Serum & Treatment" }), cta: "See serums" },
-    { key: "frag", tag: "FRAGRANCE", title: "Smell as good as you look", sub: "Perfumes, body mists and roll-on oils from ₦1,500.", id: "p12", to: href("/shop", { cat: "Fragrance" }), cta: "Explore scents" },
-  ];
-  const rnd = seeded(hour);
-  rest.sort(() => rnd() - 0.5);
+  const rnd = seeded(bucket * 2654435761);
+  const pool = [...products].sort(() => rnd() - 0.5).slice(0, 5);
   const slides = [
-    { key: "wholesale", tag: "WHOLESALE", title: "Buying in bulk?", sub: "Message us for wholesale prices and custom orders.", id: "p36", wa: waLink("Hello Aura Luxe Hub, I'd like wholesale prices."), cta: "Ask on WhatsApp", to: href("/shop") },
-    ...rest,
+    { key: "wholesale", kind: "info", tag: "WHOLESALE", title: "Buying in bulk?", sub: "Message us for wholesale prices and custom orders.", id: "p36", wa: waLink("Hello Aura Luxe Hub, I'd like wholesale prices."), cta: "Ask on WhatsApp", to: href("/shop") },
+    { key: "brand", kind: "info", tag: "SKINCARE & BODY CARE", title: "Your beauty, our passion", sub: "Brightening, dark-spot and barrier-care skincare.", id: "p01", to: href("/shop"), cta: "Shop now" },
+    ...pool.map((p, i) => ({ key: p.id, kind: "product", tag: TAGS[i % TAGS.length], title: p.name, sub: p.size || p.category, id: p.id, to: href(`/product/${p.id}`) })),
   ];
-  try { localStorage.setItem(SAVED, JSON.stringify({ hour, v: 2, slides })); } catch { /* ignore */ }
+  try { localStorage.setItem(SAVED, JSON.stringify({ bucket, slides })); } catch { /* ignore */ }
   return slides;
 }
 
@@ -45,7 +44,6 @@ export default function Carousel({ onAdd }) {
   const vp = useRef(null);
   const resumeAt = useRef(0);
   const settle = useRef(null);
-  const [active, setActive] = useState(0);
 
   const w = () => vp.current?.clientWidth || 1;
 
@@ -54,8 +52,6 @@ export default function Carousel({ onAdd }) {
   const onScroll = () => {
     const v = vp.current;
     if (!v) return;
-    const idx = Math.round(v.scrollLeft / w());
-    setActive(idx % n);
     resumeAt.current = Date.now() + 1500;
     clearTimeout(settle.current);
     settle.current = setTimeout(() => {
@@ -94,33 +90,32 @@ export default function Carousel({ onAdd }) {
             <div key={idx} aria-hidden={clone} className="relative h-full w-full shrink-0 snap-start overflow-hidden">
               {/* the photo layer carries the blend; the text layer sits above it, unfaded */}
               <a href={s.to} tabIndex={clone ? -1 : 0} aria-label={s.title} className="blend absolute inset-0 block" style={{ background: "var(--accent)" }}>
-                <Img id={s.id} alt="" eager={idx === 0} className="h-full w-full" />
+                <Img id={s.id} alt="" eager={idx === 0} live className="h-full w-full" />
                 <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-black/35 to-black/65" />
               </a>
               <div className="pointer-events-none absolute inset-x-0 bottom-9 px-4 text-white">
                 <span className="mb-2 inline-block rounded bg-badge px-2 py-0.5 text-[10px] font-extrabold tracking-[.09em]">{s.tag}</span>
-                <h2 className="max-w-[88%] text-[1.7rem] font-extrabold leading-tight drop-shadow">{s.title}</h2>
+                <h2 className="line-clamp-2 max-w-[88%] text-[1.6rem] font-extrabold leading-tight drop-shadow">{s.title}</h2>
                 <p className="mt-1 max-w-[82%] text-sm text-white/90 drop-shadow">{s.sub}</p>
-                {p && <p className="mt-1 text-[1.35rem] font-extrabold drop-shadow">{naira(p.price)}</p>}
+                {p && s.kind === "product" && <p className="mt-1 text-[1.35rem] font-extrabold drop-shadow">{naira(p.price)}</p>}
                 <div className="pointer-events-auto mt-3 flex flex-wrap gap-2.5">
                   {s.wa ? (
                     <a href={s.wa} target="_blank" rel="noreferrer" tabIndex={clone ? -1 : 0} className="btn btn-ok !min-h-11 !px-5 !text-sm">{s.cta}</a>
-                  ) : (
+                  ) : s.kind === "info" ? (
                     <a href={s.to} tabIndex={clone ? -1 : 0} className="btn btn-primary !min-h-11 !px-5 !text-sm">{s.cta}</a>
-                  )}
-                  {p && (
+                  ) : null}
+                  {p && s.kind === "product" && (
                     <button tabIndex={clone ? -1 : 0} onClick={() => onAdd({ id: p.id, name: p.name, size: p.size, price: p.price, variant: p.variants[0] || "", image: p.image })}
-                      className="btn !min-h-11 !px-4 !text-sm border-[1.5px] border-white/80 text-white"><CartIcon className="h-4 w-4" /> Add to cart</button>
+                      className="btn btn-primary !min-h-11 !px-5 !text-sm"><CartIcon className="h-4 w-4" /> Add to cart</button>
+                  )}
+                  {p && s.kind === "product" && (
+                    <a href={s.to} tabIndex={clone ? -1 : 0} className="btn !min-h-11 !px-4 !text-sm border-[1.5px] border-white/80 text-white">View</a>
                   )}
                 </div>
               </div>
             </div>
           );
         })}
-      </div>
-      {/* small flat progress marks */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
-        {slides.map((s, i) => <span key={s.key} className={`h-[3px] rounded-full transition-all duration-300 ${i === active ? "w-5 bg-ink" : "w-2 bg-ink/25"}`} />)}
       </div>
     </section>
   );

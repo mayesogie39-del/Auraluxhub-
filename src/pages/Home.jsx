@@ -1,6 +1,7 @@
 import Carousel from "../components/Carousel.jsx";
 import Shelf from "../components/Shelf.jsx";
 import BrowseGroup from "../components/BrowseGroup.jsx";
+import PromoCarousel from "../components/PromoCarousel.jsx";
 import { products, categories } from "../data/products.js";
 import { href } from "../lib/router.js";
 import { waLink, ADDRESS } from "../lib/whatsapp.js";
@@ -9,19 +10,11 @@ const pick = (cat, n = 10) => products.filter((p) => p.category === cat).slice(0
 const cheap = products.filter((p) => p.price <= 6000).slice(0, 10);
 const groups = categories.filter((c) => c !== "All");
 
-function Promo({ tag, title, to, cta, id, external }) {
-  return (
-    <a href={to} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}
-      className="relative mx-4 my-3 block h-[9.5rem] overflow-hidden rounded-[18px]" style={{ background: "var(--accent)" }}>
-      <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-      <span className="absolute bottom-3 left-4 right-4 text-white">
-        <span className="mb-1 inline-block rounded bg-badge px-2 py-0.5 text-[10px] font-extrabold tracking-[.09em]">{tag}</span>
-        <span className="block text-lg font-extrabold">{title}</span>
-        <span className={`btn mt-2 !min-h-9 !px-4 !text-xs ${external ? "btn-ok" : "btn-primary"}`}>{cta}</span>
-      </span>
-    </a>
-  );
-}
+const promos = [
+  { id: "p54", tag: "ORDER IN A FEW TAPS", title: "Add to cart, check out on WhatsApp", to: href("/shop"), cta: "Start shopping" },
+  { id: "p36", tag: "WHOLESALE", title: "Buying in bulk? Ask for wholesale prices", to: waLink("Hello Aura Luxe Hub, I'd like wholesale prices."), cta: "Ask on WhatsApp", external: true },
+  { id: "p26", tag: "SKINCARE GUIDE", title: "Not sure what suits your skin? Ask Aura", to: href("/aura"), cta: "Ask Aura" },
+];
 
 export default function Home({ onAdd }) {
   return (
@@ -38,7 +31,6 @@ export default function Home({ onAdd }) {
 
       <Shelf title="Trending body lotions" to={href("/shop", { cat: "Body Lotion" })} items={pick("Body Lotion")} />
       <Shelf title="Serums & treatments" to={href("/shop", { cat: "Serum & Treatment" })} items={pick("Serum & Treatment")} />
-      <Promo tag="ORDER IN A FEW TAPS" title="Add to cart, check out on WhatsApp" to={href("/shop")} cta="Start shopping" />
       <Shelf title="Fragrance" to={href("/shop", { cat: "Fragrance" })} items={pick("Fragrance")} />
       <Shelf title="Pocket-friendly picks · ₦6,000 and under" to={href("/shop")} items={cheap} />
 
@@ -46,8 +38,7 @@ export default function Home({ onAdd }) {
       {groups.map((c, i) => (
         <div key={c}>
           <BrowseGroup title={c} items={products.filter((p) => p.category === c)} />
-          {i === 1 && <Promo tag="WHOLESALE" title="Buying in bulk? Ask for wholesale prices" to={waLink("Hello Aura Luxe Hub, I'd like wholesale prices.")} cta="Ask on WhatsApp" external />}
-          {i === 5 && <Promo tag="SKINCARE GUIDE" title="Not sure what suits your skin? Ask Aura" to={href("/aura")} cta="Ask Aura" />}
+          {i === 5 && <PromoCarousel slides={promos} />}
         </div>
       ))}
 

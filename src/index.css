@@ -53,7 +53,7 @@ img { -webkit-user-drag: none; }
 
 /* Loading: tinted placeholder with a silver streak gliding across. */
 .shimmer { background-color: color-mix(in srgb, var(--text) 11%, transparent); position: relative; overflow: hidden; }
-.shimmer::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); background-size: 240% 100%; background-position: 100% 0; animation: shimmer 2s linear infinite; }
+.shimmer-live::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); background-size: 240% 100%; background-position: 100% 0; animation: shimmer 2s linear infinite; }
 @keyframes shimmer { to { background-position: 0 0; } }
 
 /* Buttons */
@@ -69,16 +69,16 @@ img { -webkit-user-drag: none; }
 .field:focus { border-color: var(--text); }
 .field::placeholder { color: var(--text-muted); }
 
-/* Top bar: flat, floats on banners (glass in dark, white pill in light) */
-.tb { transition: transform .25s ease, background-color .2s, backdrop-filter .2s; padding-top: env(safe-area-inset-top); }
-.tb.solid { background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.tb-pill, .tb-btn { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
-.tb.float:not(.solid) .tb-pill, .tb.float:not(.solid) .tb-btn { background: rgba(255,255,255,.94); border: 1px solid rgba(15,23,42,.14); color: #1c2b52; }
-:root[data-theme="dark"] .tb.float:not(.solid) .tb-pill, :root[data-theme="dark"] .tb.float:not(.solid) .tb-btn,
-:root[data-theme="black"] .tb.float:not(.solid) .tb-pill, :root[data-theme="black"] .tb.float:not(.solid) .tb-btn { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Top bar: flat. Icons sit directly on the page or banner (no discs). */
+.tb { transition: transform .25s ease; padding-top: env(safe-area-inset-top); }
+.tb.solid { background: color-mix(in srgb, var(--bg) 96%, transparent); }
+.tb-btn, .wm { color: var(--text); filter: drop-shadow(0 0 6px var(--bg)); }
+.tb-pill { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.tb.float:not(.solid) .tb-pill { background: rgba(255,255,255,.94); border: 1px solid rgba(15,23,42,.14); color: #1c2b52; }
+:root[data-theme="dark"] .tb.float:not(.solid) .tb-pill, :root[data-theme="black"] .tb.float:not(.solid) .tb-pill { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmer::after { animation: none; }
+  .shimmer-live::after { animation: none; }
   .page { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

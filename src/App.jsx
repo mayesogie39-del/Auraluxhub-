@@ -18,7 +18,7 @@ export default function App() {
   const { path, query } = useRoute();
   const [theme, setTheme] = useTheme();
 
-  const floating = path === "/" || path.startsWith("/product/");
+  const floating = path === "/" || path === "/contact" || path.startsWith("/product/");
   const navHidden = scroll.hidden && path !== "/aura";
 
   let page;
