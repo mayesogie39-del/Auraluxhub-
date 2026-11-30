@@ -3,6 +3,7 @@ import useScroll from "./hooks/useScroll.js";
 import { useRoute } from "./lib/router.js";
 import { useTheme } from "./lib/theme.js";
 import TopBar from "./components/TopBar.jsx";
+import InstallBanner from "./components/InstallBanner.jsx";
 import BottomNav from "./components/BottomNav.jsx";
 import Home from "./pages/Home.jsx";
 import Shop from "./pages/Shop.jsx";
@@ -34,6 +35,7 @@ export default function App() {
     <>
       <TopBar path={path} scroll={scroll} count={cart.count} theme={theme} setTheme={setTheme} />
       <main key={path} className="page min-h-screen" style={{ paddingTop: floating ? 0 : "calc(var(--bar-h) + env(safe-area-inset-top))" }}>{page}</main>
+      <InstallBanner navHidden={navHidden} />
       <BottomNav path={path} count={cart.count} hidden={navHidden} />
     </>
   );

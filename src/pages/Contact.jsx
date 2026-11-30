@@ -1,6 +1,7 @@
 import { ADDRESS, WHATSAPP_NUMBER, waLink } from "../lib/whatsapp.js";
 import { href } from "../lib/router.js";
-import { ChevronIcon, ChatIcon, PinIcon, StarIcon, ContrastIcon, SunIcon, MoonIcon } from "../components/Icons.jsx";
+import { useInstall } from "../lib/install.js";
+import { DownloadIcon, ChevronIcon, ChatIcon, PinIcon, StarIcon, ContrastIcon, SunIcon, MoonIcon } from "../components/Icons.jsx";
 
 const THEMES = [["auto", "Auto", ContrastIcon], ["light", "Light", SunIcon], ["dark", "Dark", MoonIcon], ["black", "Black", MoonIcon]];
 const pretty = "+" + WHATSAPP_NUMBER.replace(/^(\d{3})(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3 $4");
@@ -19,6 +20,7 @@ function Row({ Icon, title, sub, to, external, tint }) {
 }
 
 export default function Contact({ theme, setTheme }) {
+  const inst = useInstall();
   return (
     <div style={{ paddingBottom: "calc(var(--nav-h) + 2rem)" }}>
       {/* banner that melts into the page: the colour layer fades, the text sits above it */}
@@ -39,6 +41,13 @@ export default function Contact({ theme, setTheme }) {
         <div className="mt-6 divide-y divide-line border-y border-line">
           <Row Icon={PinIcon} title="Visit us" sub={ADDRESS} to={`https://www.google.com/maps/search/${encodeURIComponent(ADDRESS)}`} external tint="var(--accent-text)" />
           <Row Icon={StarIcon} title="Leave a review" sub="Your review goes straight to us on WhatsApp" to={href("/reviews")} tint="var(--badge)" />
+          {!inst.installed && (inst.canPrompt || inst.ios) && (
+            <button onClick={() => (inst.canPrompt ? inst.prompt() : alert("Tap the Share button in Safari, then choose Add to Home Screen."))} className="flex w-full items-center gap-4 py-4 text-left">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl" style={{ background: "color-mix(in srgb, var(--accent-text) 14%, transparent)", color: "var(--accent-text)" }}><DownloadIcon className="h-5 w-5" /></span>
+              <span className="min-w-0 flex-1"><span className="block font-extrabold">Install the app</span><span className="block truncate text-sm text-mute">Add Aura Luxe Hub to your home screen</span></span>
+              <ChevronIcon className="h-4 w-4 shrink-0 text-mute" />
+            </button>
+          )}
           <Row Icon={ChatIcon} title="Wholesale prices" sub="Ask about buying in bulk" to={waLink("Hello Aura Luxe Hub, I'd like wholesale prices.")} external tint="var(--ok)" />
         </div>
 
