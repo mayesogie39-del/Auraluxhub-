@@ -7,8 +7,8 @@ Built with React, Vite and Tailwind CSS. Orders and reviews go to WhatsApp.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production files in dist/
+npm run dev            # opens http://localhost:5173/site.html
+npm run publish:pages  # rebuilds the site into index.html + assets/ for GitHub Pages
 ```
 
 ## Edit things
@@ -20,5 +20,7 @@ npm run build    # production files in dist/
 - Pages: Home, Shop, Product, Cart, Reviews, Contact (`src/pages`)
 
 ## Deploy
+
+GitHub Pages serves the repo root, so after changing the code run `npm run publish:pages` and commit `index.html` and `assets/`.
 
 Netlify: build command `npm run build`, publish directory `dist` (already set in `netlify.toml`).
