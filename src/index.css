@@ -1,43 +1,84 @@
 @import "tailwindcss";
 
-/* Palette: burgundy as the main colour with cool grey surfaces and white cards. */
-@theme {
+/* Design tokens follow the Levromart handover: flat surfaces, hairlines, one accent gradient.
+   Accent here is the Aura Luxe Hub burgundy. Themes: light, dark, black. */
+:root {
+  --bg: #f5f7fa; --card: #ffffff; --text: #0b0b0c; --text-muted: #5b6579;
+  --border: #e1e6ee;
+  --accent-a: #6f1d34; --accent-b: #8f2a47; --accent-c: #b23a5a;
+  --accent: linear-gradient(135deg, var(--accent-a) 0%, var(--accent-b) 55%, var(--accent-c) 100%);
+  --accent-text: #8f2a47;
+  --accent-shadow: rgba(111, 29, 52, .3);
+  --badge: #f97316; --danger: #e5484d; --ok: #16a34a;
+  --radius-img: 16px; --radius-tile: 22%;
+  --bar-h: 64px; --nav-h: 68px;
+}
+:root[data-theme="dark"] { --bg: #1c1f24; --card: #232830; --text: #f1f4f8; --text-muted: #9aa5b8; --border: rgba(255,255,255,.1); --accent-text: #e58aa3; }
+:root[data-theme="black"] { --bg: #000; --card: #0d0d0d; --text: #fff; --text-muted: #9aa5b8; --border: rgba(255,255,255,.12); --accent-text: #e58aa3; }
+
+@theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Playfair Display", Georgia, serif;
-  --color-leaf-50: #f8f2f4;
-  --color-leaf-100: #efe4e8;
-  --color-leaf-200: #dcc3cc;
-  --color-leaf-500: #8f2a47;
-  --color-leaf-600: #7b2340;
-  --color-leaf-700: #671c35;
-  --color-leaf-800: #521629;
-  --color-leaf-900: #3a0f1e;
-  --color-page: #f2f2f4;
-  --animate-page-in: page-in .42s cubic-bezier(.22,.8,.24,1) both;
-  --animate-shine: shine 5.5s ease-in-out infinite;
-  --animate-float: float 7s ease-in-out infinite;
+  --color-page: var(--bg);
+  --color-surface: var(--card);
+  --color-ink: var(--text);
+  --color-mute: var(--text-muted);
+  --color-line: var(--border);
+  --color-accent: var(--accent-text);
+  --color-badge: var(--badge);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
 }
 
-@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes shine { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(330%) skewX(-18deg); } }
-@keyframes float { 0%, 100% { transform: translateY(0) rotate(5deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
-@keyframes shimmer { to { background-position: -200% 0; } }
-
-html { scroll-behavior: smooth; }
-body { @apply bg-page font-sans text-slate-800 antialiased; }
+html { scroll-behavior: auto; background: var(--bg); }
+body { @apply bg-page font-sans text-ink antialiased; margin: 0; -webkit-tap-highlight-color: transparent; }
+img { -webkit-user-drag: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-/* Scroll-reveal: sections rise and fade in as they enter, and cards stagger. */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22,.8,.24,1), transform .7s cubic-bezier(.22,.8,.24,1); transition-delay: var(--d, 0ms); }
-.reveal.in { opacity: 1; transform: none; }
+/* Pages fade only (200ms). No sliding. */
+.page { animation: page-fade .2s ease both; }
+@keyframes page-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Rows fade out at both edges so cards blend into the page instead of being cut off. */
-.fade-x { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 28px), transparent 100%); }
+/* The blend: banners and photos fade into the page colour at the top and the bottom. */
+.blend {
+  --mask-top: linear-gradient(180deg, transparent 0, rgba(0,0,0,.5) 44px, #000 110px);
+  --mask-bottom: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.8) 62%, rgba(0,0,0,.45) 78%, rgba(0,0,0,.15) 92%, transparent 100%);
+  -webkit-mask-image: var(--mask-top), var(--mask-bottom);
+  mask-image: var(--mask-top), var(--mask-bottom);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* Fade on the right edge of sideways shelves so they hint at more. */
+.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
 
-.skeleton { background: linear-gradient(100deg, #e6e6ea 30%, #f4f4f6 50%, #e6e6ea 70%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+/* Loading: tinted placeholder with a silver streak gliding across. */
+.shimmer { background-color: color-mix(in srgb, var(--text) 11%, transparent); position: relative; overflow: hidden; }
+.shimmer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); background-size: 240% 100%; background-position: 100% 0; animation: shimmer 2s linear infinite; }
+@keyframes shimmer { to { background-position: 0 0; } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; padding: 0 1.5rem; border-radius: 999px; font-weight: 800; font-size: .95rem; text-align: center; transition: opacity .2s, transform .1s; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 16px var(--accent-shadow); }
+.btn-outline { border: 1.5px solid color-mix(in srgb, var(--text) 35%, transparent); color: var(--text); background: transparent; }
+.btn-ok { background: var(--ok); color: #fff; box-shadow: 0 6px 16px rgba(22,163,74,.28); }
+.btn:disabled { opacity: .45; }
+
+/* Inputs: transparent, hairline border, no glow */
+.field { width: 100%; background: transparent; border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); border-radius: 14px; padding: .8rem 1rem; font-size: .95rem; color: var(--text); outline: none; }
+.field:focus { border-color: var(--text); }
+.field::placeholder { color: var(--text-muted); }
+
+/* Top bar: flat, floats on banners (glass in dark, white pill in light) */
+.tb { transition: transform .25s ease, background-color .2s, backdrop-filter .2s; padding-top: env(safe-area-inset-top); }
+.tb.solid { background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.tb-pill, .tb-btn { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.tb.float:not(.solid) .tb-pill, .tb.float:not(.solid) .tb-btn { background: rgba(255,255,255,.94); border: 1px solid rgba(15,23,42,.14); color: #1c2b52; }
+:root[data-theme="dark"] .tb.float:not(.solid) .tb-pill, :root[data-theme="dark"] .tb.float:not(.solid) .tb-btn,
+:root[data-theme="black"] .tb.float:not(.solid) .tb-pill, :root[data-theme="black"] .tb.float:not(.solid) .tb-btn { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .shimmer::after { animation: none; }
+  .page { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

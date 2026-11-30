@@ -1,23 +1,31 @@
-// One consistent line-icon set (Lucide) used everywhere, so there are no emojis or mixed styles.
-export {
-  House as HomeIcon,
-  LayoutGrid as GridIcon,
-  ShoppingBag as CartIcon,
-  MessageCircle as ChatIcon,
-  Search as SearchIcon,
-  ArrowRight as ArrowIcon,
-  ArrowLeft as BackIcon,
-  Plus as PlusIcon,
-  Minus as MinusIcon,
-  MapPin as PinIcon,
-  Star as StarIcon,
-  Check as CheckIcon,
-  ShieldCheck as ShieldIcon,
-  Truck as TruckIcon,
-  Sparkles as SparklesIcon,
-  Package as PackageIcon,
-  Trash2 as TrashIcon,
-  Droplets as DropletsIcon,
-  Phone as PhoneIcon,
-  X as CloseIcon,
+// Outline icon set (Lucide), 1.6px stroke: no filled icons, no emoji.
+import { createElement } from "react";
+import {
+  House, LayoutGrid, ShoppingBag, Sparkles, MessageCircle, Search, ArrowRight, ArrowLeft, ChevronRight,
+  ChevronDown, Plus, Minus, MapPin, Star, Check, Share2, Trash2, Sun, Moon, Contrast, Smartphone, Send, X,
 } from "lucide-react";
+
+const wrap = (C) => (p) => createElement(C, { strokeWidth: 1.6, ...p });
+export const HomeIcon = wrap(House);
+export const GridIcon = wrap(LayoutGrid);
+export const CartIcon = wrap(ShoppingBag);
+export const AuraIcon = wrap(Sparkles);
+export const ChatIcon = wrap(MessageCircle);
+export const SearchIcon = wrap(Search);
+export const ArrowIcon = wrap(ArrowRight);
+export const BackIcon = wrap(ArrowLeft);
+export const ChevronIcon = wrap(ChevronRight);
+export const ChevronDownIcon = wrap(ChevronDown);
+export const PlusIcon = wrap(Plus);
+export const MinusIcon = wrap(Minus);
+export const PinIcon = wrap(MapPin);
+export const StarIcon = wrap(Star);
+export const CheckIcon = wrap(Check);
+export const ShareIcon = wrap(Share2);
+export const TrashIcon = wrap(Trash2);
+export const SunIcon = wrap(Sun);
+export const MoonIcon = wrap(Moon);
+export const ContrastIcon = wrap(Contrast);
+export const PhoneIcon = wrap(Smartphone);
+export const SendIcon = wrap(Send);
+export const CloseIcon = wrap(X);

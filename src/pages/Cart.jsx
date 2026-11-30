@@ -1,50 +1,66 @@
+import { useState } from "react";
 import { naira, orderMessage, waLink } from "../lib/whatsapp.js";
 import { href } from "../lib/router.js";
-import { CartIcon, MinusIcon, PlusIcon } from "../components/Icons.jsx";
+import Img from "../components/Img.jsx";
+import { MinusIcon, PlusIcon, ChevronIcon } from "../components/Icons.jsx";
+
+const NOTE = "aura-note";
 
 export default function Cart({ cart }) {
-  const { items, setQty, clear, total } = cart;
+  const { items, setQty, clear, total, count } = cart;
+  const [note, setNote] = useState(() => { try { return localStorage.getItem(NOTE) || ""; } catch { return ""; } });
+  const [openNote, setOpenNote] = useState(false);
+  const saveNote = (v) => { setNote(v); try { localStorage.setItem(NOTE, v); } catch { /* ignore */ } };
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6">
-      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Your cart</h1>
+    <div className="px-4" style={{ paddingBottom: "calc(var(--nav-h) + 6rem)" }}>
+      <div className="flex items-center justify-between pt-1">
+        <h1 className="text-[1.6rem] font-extrabold">My Cart ({count})</h1>
+        {items.length > 0 && <button onClick={clear} className="text-sm font-bold text-danger">Clear cart</button>}
+      </div>
+
       {items.length === 0 ? (
-        <div className="mt-8 rounded-3xl bg-white p-10 text-center shadow-[0_2px_14px_rgba(15,23,42,.06)] ring-1 ring-slate-100">
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-leaf-100 text-leaf-700"><CartIcon className="h-8 w-8" /></span>
-          <p className="mt-3 text-slate-500">Your cart is empty.</p>
-          <a href={href("/shop")} className="mt-5 inline-block rounded-full bg-leaf-500 px-6 py-3 font-semibold text-white">Start shopping</a>
+        <div className="py-24 text-center">
+          <p className="font-extrabold">Your cart is empty</p>
+          <p className="mt-1 text-sm text-mute">Add a few products and check out on WhatsApp.</p>
+          <a href={href("/shop")} className="btn btn-primary mt-5">Start shopping</a>
         </div>
       ) : (
         <>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-2">
             {items.map((it) => (
-              <li key={it.id + it.variant} className="flex gap-3 rounded-3xl bg-white p-3 shadow-[0_2px_14px_rgba(15,23,42,.06)] ring-1 ring-slate-100">
-                <a href={href(`/product/${it.id}`)}><img src={it.image} alt="" className="h-20 w-20 rounded-2xl bg-leaf-50 object-cover" /></a>
+              <li key={it.id + it.variant} className="flex gap-3 border-b border-line py-4">
+                <a href={href(`/product/${it.id}`)}><Img id={it.id} alt="" className="h-[4.5rem] w-[4.5rem] rounded-2xl" /></a>
                 <div className="min-w-0 flex-1">
-                  <p className="line-clamp-2 text-sm font-semibold text-slate-900">{it.name}</p>
-                  {it.variant && <p className="truncate text-xs text-slate-500">{it.variant}</p>}
+                  <p className="line-clamp-2 text-sm font-medium leading-snug">{it.name}</p>
+                  {it.variant && <p className="truncate text-xs text-mute">{it.variant}</p>}
+                  <p className="mt-0.5 text-sm font-extrabold">{naira(it.price)}</p>
                   <div className="mt-2 flex items-center justify-between">
-                    <div className="flex items-center rounded-full bg-slate-100 px-1">
+                    <span className="flex items-center rounded-full border border-line">
                       <button onClick={() => setQty(it, it.qty - 1)} aria-label="Decrease" className="grid h-8 w-8 place-items-center"><MinusIcon className="h-4 w-4" /></button>
-                      <span className="w-6 text-center text-sm font-semibold">{it.qty}</span>
+                      <span className="w-6 text-center text-sm font-extrabold">{it.qty}</span>
                       <button onClick={() => setQty(it, it.qty + 1)} aria-label="Increase" className="grid h-8 w-8 place-items-center"><PlusIcon className="h-4 w-4" /></button>
-                    </div>
-                    <span className="font-extrabold text-leaf-700">{naira(it.price * it.qty)}</span>
+                    </span>
+                    <button onClick={() => setQty(it, 0)} className="text-sm font-bold text-danger">Remove</button>
                   </div>
                 </div>
               </li>
             ))}
           </ul>
-          <div className="mt-5 rounded-3xl bg-white p-5 shadow-[0_2px_14px_rgba(15,23,42,.06)] ring-1 ring-slate-100">
-            <div className="flex items-center justify-between text-lg font-bold">
-              <span>Total</span><span className="text-leaf-700">{naira(total)}</span>
-            </div>
-            <p className="mt-1 text-xs text-slate-500">Delivery is confirmed with you on WhatsApp.</p>
-            <a href={waLink(orderMessage(items))} target="_blank" rel="noreferrer"
-              className="mt-4 block rounded-full bg-leaf-500 py-3.5 text-center font-semibold text-white shadow-lg shadow-leaf-500/30 hover:bg-leaf-600">
-              Check out on WhatsApp
-            </a>
-            <button onClick={clear} className="mt-3 w-full text-sm text-slate-500 hover:text-leaf-700">Clear cart</button>
-          </div>
+
+          <p className="mt-6 text-[11px] font-extrabold uppercase tracking-[.09em] text-mute">Order summary</p>
+          <div className="flex justify-between border-b border-line py-3 text-sm"><span className="text-mute">Subtotal</span><span className="font-medium">{naira(total)}</span></div>
+          <div className="flex justify-between border-b border-line py-3 text-sm"><span className="text-mute">Delivery</span><span className="font-medium">Confirmed on WhatsApp</span></div>
+          <div className="flex justify-between py-3"><span className="font-extrabold">You'll pay</span><span className="text-lg font-extrabold">{naira(total)}</span></div>
+
+          <button onClick={() => setOpenNote(!openNote)} className="flex w-full items-center justify-between border-y border-line py-3.5" aria-expanded={openNote}>
+            <span className="font-extrabold">Note</span>
+            <span className="flex min-w-0 items-center gap-1 text-sm text-mute"><span className="max-w-[12rem] truncate">{note || "Optional"}</span><ChevronIcon className="h-4 w-4" /></span>
+          </button>
+          {openNote && <textarea value={note} onChange={(e) => saveNote(e.target.value)} rows={3} placeholder="Note (optional), e.g. delivery area or scent choice" className="field mt-3" />}
+
+          <a href={waLink(orderMessage(items, note))} target="_blank" rel="noreferrer" className="btn btn-ok mt-6 w-full">Checkout on WhatsApp</a>
+          <a href={href("/shop")} className="mt-4 block text-center text-sm font-semibold text-mute underline">Keep shopping</a>
         </>
       )}
     </div>

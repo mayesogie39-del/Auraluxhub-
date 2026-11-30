@@ -1,30 +1,44 @@
-import { HomeIcon, GridIcon, CartIcon, ChatIcon } from "./Icons.jsx";
+import { HomeIcon, GridIcon, CartIcon, AuraIcon, ChatIcon } from "./Icons.jsx";
 import { href } from "../lib/router.js";
 
 const tabs = [
   { path: "/", label: "Home", Icon: HomeIcon },
   { path: "/shop", label: "Shop", Icon: GridIcon },
   { path: "/cart", label: "Cart", Icon: CartIcon },
+  { path: "/aura", label: "Aura", Icon: AuraIcon },
   { path: "/contact", label: "Contact", Icon: ChatIcon },
 ];
 
-export default function BottomNav({ path, count }) {
-  const active = (p) => (p === "/" ? path === "/" : path.startsWith(p));
+function indexOf(path) {
+  if (path === "/") return 0;
+  if (path.startsWith("/shop") || path.startsWith("/product")) return 1;
+  if (path === "/cart") return 2;
+  if (path === "/aura") return 3;
+  if (path === "/contact" || path === "/reviews") return 4;
+  return -1;
+}
+
+export default function BottomNav({ path, count, hidden }) {
+  const i = indexOf(path);
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
-      <ul className="mx-auto grid max-w-md grid-cols-4">
-        {tabs.map(({ path: p, label, Icon }) => (
-          <li key={p}>
-            <a href={href(p)} className={`relative flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold ${active(p) ? "text-leaf-600" : "text-slate-500"}`}>
-              <span className={`relative grid h-8 w-14 place-items-center rounded-full transition ${active(p) ? "bg-leaf-100" : ""}`}>
-                <Icon className="h-5 w-5" />
-                {p === "/cart" && count > 0 && <span className="absolute right-2 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-leaf-700 px-1 text-[10px] font-bold text-white">{count}</span>}
-              </span>
-              {label}
-            </a>
-          </li>
+    <nav aria-label="Main" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-page transition-transform duration-200 ${hidden ? "translate-y-full" : ""}`}>
+      <div className="relative mx-auto grid max-w-3xl grid-cols-5" style={{ height: "var(--nav-h)" }}>
+        <span aria-hidden="true" className="absolute -top-px left-0 h-[3px] w-1/5 transition-transform duration-300"
+          style={{ transform: `translateX(${Math.max(i, 0) * 100}%)`, opacity: i < 0 ? 0 : 1 }}>
+          <span className="mx-auto block h-full w-10 rounded-b-full" style={{ background: "var(--accent)" }} />
+        </span>
+        {tabs.map(({ path: p, label, Icon }, idx) => (
+          <a key={p} href={href(p)} aria-current={i === idx ? "page" : undefined}
+            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${i === idx ? "text-accent" : "text-ink"}`}>
+            <span className="relative">
+              <Icon className="h-[22px] w-[22px]" />
+              {p === "/cart" && count > 0 && <span className="absolute -right-2.5 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-badge px-1 text-[10px] font-extrabold text-white">{count}</span>}
+            </span>
+            {label}
+          </a>
         ))}
-      </ul>
+      </div>
     </nav>
   );
 }

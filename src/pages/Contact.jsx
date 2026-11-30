@@ -1,27 +1,32 @@
 import { ADDRESS, waLink } from "../lib/whatsapp.js";
-import { PinIcon, ChatIcon } from "../components/Icons.jsx";
+import { href } from "../lib/router.js";
+import { ChevronIcon } from "../components/Icons.jsx";
 
-export default function Contact() {
-  const card = "rounded-3xl bg-white p-6 shadow-[0_2px_14px_rgba(15,23,42,.06)] ring-1 ring-slate-100";
+const THEMES = [["auto", "Match my phone"], ["light", "Light"], ["dark", "Dark"], ["black", "Black"]];
+
+export default function Contact({ theme, setTheme }) {
+  const row = "flex items-center justify-between gap-4 border-b border-line py-4";
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Contact us</h1>
-      <p className="mt-1 text-slate-500">Questions, custom orders or wholesale prices? Message us.</p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className={card}>
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-leaf-100 text-leaf-700"><ChatIcon className="h-5 w-5" /></span>
-          <h2 className="mt-3 font-bold">WhatsApp</h2>
-          <p className="mt-1 text-sm text-slate-500">The fastest way to reach us and place an order.</p>
-          <a href={waLink("Hello Aura Luxe Hub, I have a question.")} target="_blank" rel="noreferrer"
-            className="mt-4 inline-block rounded-full bg-leaf-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-leaf-600">Message us on WhatsApp</a>
-        </div>
-        <div className={card}>
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-leaf-100 text-leaf-900"><PinIcon className="h-5 w-5" /></span>
-          <h2 className="mt-3 font-bold">Visit us</h2>
-          <p className="mt-1 text-sm text-slate-500">{ADDRESS}</p>
-          <a href={`https://www.google.com/maps/search/${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noreferrer"
-            className="mt-4 inline-block rounded-full border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:border-leaf-500">Open in Maps</a>
-        </div>
+    <div className="px-4" style={{ paddingBottom: "calc(var(--nav-h) + 2rem)" }}>
+      <h1 className="text-[1.6rem] font-extrabold">Contact us</h1>
+      <p className="text-sm text-mute">Questions, custom orders or wholesale prices? Message us.</p>
+
+      <a href={waLink("Hello Aura Luxe Hub, I have a question.")} target="_blank" rel="noreferrer" className="btn btn-ok mt-5 w-full">Message us on WhatsApp</a>
+
+      <div className="mt-6">
+        <div className={row}><span className="font-extrabold">Visit us</span><span className="max-w-[60%] text-right text-sm text-mute">{ADDRESS}</span></div>
+        <a href={`https://www.google.com/maps/search/${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noreferrer" className={row}><span className="font-extrabold">Open in Maps</span><ChevronIcon className="h-4 w-4 text-mute" /></a>
+        <a href={href("/reviews")} className={row}><span className="font-extrabold">Leave a review</span><ChevronIcon className="h-4 w-4 text-mute" /></a>
+      </div>
+
+      <p className="mt-8 text-[11px] font-extrabold uppercase tracking-[.09em] text-mute">Appearance</p>
+      <div role="radiogroup" aria-label="Theme">
+        {THEMES.map(([k, label]) => (
+          <button key={k} role="radio" aria-checked={theme === k} onClick={() => setTheme(k)} className={`${row} w-full text-left`}>
+            <span>{label}</span>
+            <span className={`grid h-5 w-5 place-items-center rounded-full border-2 ${theme === k ? "border-ink" : "border-mute/60"}`}>{theme === k && <span className="h-2.5 w-2.5 rounded-full bg-ink" />}</span>
+          </button>
+        ))}
       </div>
     </div>
   );

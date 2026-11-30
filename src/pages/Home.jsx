@@ -1,87 +1,61 @@
 import Carousel from "../components/Carousel.jsx";
-import CategoryRail from "../components/CategoryRail.jsx";
-import SectionTitle from "../components/SectionTitle.jsx";
-import HScroll from "../components/HScroll.jsx";
-import ProductGrid from "../components/ProductGrid.jsx";
-import { products } from "../data/products.js";
+import Shelf from "../components/Shelf.jsx";
+import BrowseGroup from "../components/BrowseGroup.jsx";
+import { products, categories } from "../data/products.js";
 import { href } from "../lib/router.js";
-import { waLink } from "../lib/whatsapp.js";
-import Reveal from "../components/Reveal.jsx";
-import { ShieldIcon, ChatIcon, TruckIcon, SparklesIcon } from "../components/Icons.jsx";
-
-const by = (id) => products.find((p) => p.id === id)?.image;
-
-const slides = [
-  { tag: "Skincare & body care", title: "Your beauty, our passion", text: "Brightening, dark-spot and barrier-care skincare.", cta: "Shop now", href: href("/shop"), bg: "from-leaf-600 to-leaf-900", image: by("p01") },
-  { tag: "Dark-spot care", title: "Glow without the spots", text: "Serums and toners for an even, radiant tone.", cta: "See serums", href: href("/shop", { cat: "Serum & Treatment" }), bg: "from-leaf-700 to-leaf-900", image: by("p20") },
-  { tag: "Fragrance", title: "Smell as good as you look", text: "Perfumes, body mists and roll-on oils from ₦1,500.", cta: "Explore scents", href: href("/shop", { cat: "Fragrance" }), bg: "from-slate-600 to-leaf-800", image: by("p12") },
-  { tag: "Wholesale", title: "Buying in bulk?", text: "Message us for wholesale prices and custom orders.", cta: "Ask on WhatsApp", external: true, href: waLink("Hello Aura Luxe Hub, I'd like wholesale prices."), bg: "from-leaf-600 to-slate-700", image: by("p36") },
-];
+import { waLink, ADDRESS } from "../lib/whatsapp.js";
 
 const pick = (cat, n = 10) => products.filter((p) => p.category === cat).slice(0, n);
-const bestValue = [...products].filter((p) => p.price <= 6000).slice(0, 10);
+const cheap = products.filter((p) => p.price <= 6000).slice(0, 10);
+const groups = categories.filter((c) => c !== "All");
 
-const trust = [
-  [ShieldIcon, "Genuine brands"],
-  [ChatIcon, "Order on WhatsApp"],
-  [TruckIcon, "Lagos pickup & delivery"],
-];
+function Promo({ tag, title, to, cta, id, external }) {
+  return (
+    <a href={to} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}
+      className="relative mx-4 my-3 block h-[9.5rem] overflow-hidden rounded-[18px]" style={{ background: "var(--accent)" }}>
+      <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+      <span className="absolute bottom-3 left-4 right-4 text-white">
+        <span className="mb-1 inline-block rounded bg-badge px-2 py-0.5 text-[10px] font-extrabold tracking-[.09em]">{tag}</span>
+        <span className="block text-lg font-extrabold">{title}</span>
+        <span className={`btn mt-2 !min-h-9 !px-4 !text-xs ${external ? "btn-ok" : "btn-primary"}`}>{cta}</span>
+      </span>
+    </a>
+  );
+}
 
 export default function Home({ onAdd }) {
   return (
-    <div className="space-y-10 pb-4">
-      <div className="bg-gradient-to-b from-leaf-100 via-leaf-50 to-page pt-4">
-        <div className="mx-auto max-w-6xl px-4">
-          <Carousel slides={slides} />
-        </div>
-      </div>
+    <div>
+      <Carousel onAdd={onAdd} />
 
-      <Reveal as="section" className="mx-auto max-w-6xl px-4">
-        <SectionTitle title="Browse categories" to={href("/shop")} />
-        <CategoryRail />
-      </Reveal>
-
-      <Reveal as="section" className="mx-auto max-w-6xl px-4">
-        <div className="grid grid-cols-3 gap-2 rounded-3xl bg-white p-3 shadow-[0_2px_14px_rgba(15,23,42,.06)] ring-1 ring-slate-100">
-          {trust.map(([Icon, t]) => (
-            <div key={t} className="flex flex-col items-center gap-2 rounded-2xl bg-leaf-50 px-2 py-3 text-center">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white text-leaf-700 shadow-sm"><Icon className="h-5 w-5" /></span>
-              <span className="text-[11px] font-semibold leading-tight text-leaf-900 sm:text-sm">{t}</span>
-            </div>
+      <section className="pb-1 pt-1">
+        <div className="no-scrollbar flex gap-5 overflow-x-auto px-4 text-sm font-bold">
+          {["All", ...groups].map((c) => (
+            <a key={c} href={href("/shop", c === "All" ? undefined : { cat: c })} className="shrink-0 py-2 text-mute">{c}</a>
           ))}
         </div>
-      </Reveal>
+      </section>
 
-      <Reveal as="section" className="mx-auto max-w-6xl px-4">
-        <SectionTitle title="Trending body lotions" hint="Swipe to see more" to={href("/shop", { cat: "Body Lotion" })} />
-        <HScroll items={pick("Body Lotion")} onAdd={onAdd} />
-      </Reveal>
+      <Shelf title="Trending body lotions" to={href("/shop", { cat: "Body Lotion" })} items={pick("Body Lotion")} />
+      <Shelf title="Serums & treatments" to={href("/shop", { cat: "Serum & Treatment" })} items={pick("Serum & Treatment")} />
+      <Promo tag="ORDER IN A FEW TAPS" title="Add to cart, check out on WhatsApp" to={href("/shop")} cta="Start shopping" />
+      <Shelf title="Fragrance" to={href("/shop", { cat: "Fragrance" })} items={pick("Fragrance")} />
+      <Shelf title="Pocket-friendly picks · ₦6,000 and under" to={href("/shop")} items={cheap} />
 
-      <Reveal as="section" className="mx-auto max-w-6xl px-4">
-        <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-leaf-700 to-leaf-900 p-6 text-white shadow-lg sm:flex sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-white/80"><SparklesIcon className="h-4 w-4" /> Order in a few taps</p>
-            <h2 className="mt-1 font-display text-2xl font-bold sm:text-3xl">Add to cart, check out on WhatsApp</h2>
-            <p className="mt-1 text-sm text-white/85">We confirm your order and delivery details right in the chat.</p>
-          </div>
-          <a href={href("/shop")} className="mt-4 inline-block rounded-full bg-white px-6 py-3 text-sm font-bold text-leaf-800 sm:mt-0">Start shopping</a>
+      <div className="px-4 pb-1 pt-6 text-[11px] font-extrabold uppercase tracking-[.09em] text-mute">Browse categories</div>
+      {groups.map((c, i) => (
+        <div key={c}>
+          <BrowseGroup title={c} items={products.filter((p) => p.category === c)} />
+          {i === 1 && <Promo tag="WHOLESALE" title="Buying in bulk? Ask for wholesale prices" to={waLink("Hello Aura Luxe Hub, I'd like wholesale prices.")} cta="Ask on WhatsApp" external />}
+          {i === 5 && <Promo tag="SKINCARE GUIDE" title="Not sure what suits your skin? Ask Aura" to={href("/aura")} cta="Ask Aura" />}
         </div>
-      </Reveal>
+      ))}
 
-      <Reveal as="section" className="mx-auto max-w-6xl px-4">
-        <SectionTitle title="Serums & treatments" to={href("/shop", { cat: "Serum & Treatment" })} />
-        <HScroll items={pick("Serum & Treatment")} onAdd={onAdd} />
-      </Reveal>
-
-      <Reveal as="section" className="mx-auto max-w-6xl px-4">
-        <SectionTitle title="Fragrance" to={href("/shop", { cat: "Fragrance" })} />
-        <HScroll items={pick("Fragrance")} onAdd={onAdd} />
-      </Reveal>
-
-      <Reveal as="section" className="mx-auto max-w-6xl px-4">
-        <SectionTitle title="Pocket-friendly picks" hint="₦6,000 and under" to={href("/shop")} />
-        <ProductGrid items={bestValue.slice(0, 8)} onAdd={onAdd} />
-      </Reveal>
+      <footer className="border-t border-line px-4 pb-8 pt-6 text-center text-xs text-mute">
+        <p className="font-bold text-ink">Aura Luxe Hub</p>
+        <p className="mt-1">{ADDRESS}</p>
+        <p className="mt-3"><a className="underline" href={href("/reviews")}>Leave a review</a> · <a className="underline" href={href("/contact")}>Contact us</a></p>
+      </footer>
     </div>
   );
 }

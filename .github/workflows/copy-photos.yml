@@ -1,0 +1,34 @@
+# One-off: copies the 59 product photos from the old Aura Luxe Hub site into this repo
+# (img/pNN.jpg and img/pNN.webp, about 900px wide) so the site no longer depends on it.
+name: Copy product photos
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/copy-photos.yml"]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, resize and convert
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null
+          mkdir -p img
+          for i in $(seq -w 1 59); do
+            id="p$i"
+            if curl -fsS "https://sensational-sunshine-c6ceee.netlify.app/img/$id.jpg" -o "/tmp/$id.jpg"; then
+              convert "/tmp/$id.jpg" -auto-orient -resize "900x900>" -strip -quality 80 "img/$id.jpg"
+              cwebp -quiet -q 78 "img/$id.jpg" -o "img/$id.webp"
+            else
+              echo "missing $id"
+            fi
+          done
+          ls img | wc -l
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add img
+          git diff --cached --quiet || (git commit -m "chore: copy product photos into the repo" && git push)

@@ -1,6 +1,7 @@
-// Product images are loaded from the original Aura Luxe Hub site.
-// To host them yourself, copy the files into /public/img and set IMG_BASE to "".
+// Photos live in /img/pNN.jpg (+ .webp) in this repo. Until those files exist the site
+// falls back to the original Aura Luxe Hub photo address below.
 export const IMG_BASE = "https://sensational-sunshine-c6ceee.netlify.app";
+export const imgSrc = (id) => ({ webp: `img/${id}.webp`, jpg: `img/${id}.jpg`, remote: `${IMG_BASE}/img/${id}.jpg` });
 
 // [category, name, size, price in naira, variants]
 const rows = [
@@ -67,7 +68,7 @@ const rows = [
 
 export const products = rows.map(([category, name, size, price, variants = []], i) => {
   const n = String(i + 1).padStart(2, "0");
-  return { id: `p${n}`, category, name, size, price, variants, image: `${IMG_BASE}/img/p${n}.jpg` };
+  return { id: `p${n}`, category, name, size, price, variants, image: `img/p${n}.jpg` };
 });
 
 export const categories = ["All", ...Array.from(new Set(products.map((p) => p.category)))];
