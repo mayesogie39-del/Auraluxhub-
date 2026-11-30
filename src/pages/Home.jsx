@@ -14,8 +14,8 @@ const by = (id) => products.find((p) => p.id === id)?.image;
 const slides = [
   { tag: "Skincare & body care", title: "Your beauty, our passion", text: "Brightening, dark-spot and barrier-care skincare.", cta: "Shop now", href: href("/shop"), bg: "from-leaf-600 to-leaf-900", image: by("p01") },
   { tag: "Dark-spot care", title: "Glow without the spots", text: "Serums and toners for an even, radiant tone.", cta: "See serums", href: href("/shop", { cat: "Serum & Treatment" }), bg: "from-leaf-700 to-leaf-900", image: by("p20") },
-  { tag: "Fragrance", title: "Smell as good as you look", text: "Perfumes, body mists and roll-on oils from ₦1,500.", cta: "Explore scents", href: href("/shop", { cat: "Fragrance" }), bg: "from-teal-600 to-leaf-900", image: by("p12") },
-  { tag: "Wholesale", title: "Buying in bulk?", text: "Message us for wholesale prices and custom orders.", cta: "Ask on WhatsApp", external: true, href: waLink("Hello Aura Luxe Hub, I'd like wholesale prices."), bg: "from-leaf-500 to-teal-700", image: by("p36") },
+  { tag: "Fragrance", title: "Smell as good as you look", text: "Perfumes, body mists and roll-on oils from ₦1,500.", cta: "Explore scents", href: href("/shop", { cat: "Fragrance" }), bg: "from-slate-600 to-leaf-800", image: by("p12") },
+  { tag: "Wholesale", title: "Buying in bulk?", text: "Message us for wholesale prices and custom orders.", cta: "Ask on WhatsApp", external: true, href: waLink("Hello Aura Luxe Hub, I'd like wholesale prices."), bg: "from-leaf-600 to-slate-700", image: by("p36") },
 ];
 
 const pick = (cat, n = 10) => products.filter((p) => p.category === cat).slice(0, n);

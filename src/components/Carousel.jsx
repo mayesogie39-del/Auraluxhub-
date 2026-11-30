@@ -90,7 +90,7 @@ export default function Carousel({ slides, interval = 4800 }) {
           return (
             <a key={idx} href={s.href} draggable={false} aria-hidden={loop && (idx === 0 || idx === n + 1)} tabIndex={loop && (idx === 0 || idx === n + 1) ? -1 : 0}
               target={s.external ? "_blank" : undefined} rel={s.external ? "noreferrer" : undefined}
-              className={`group relative aspect-[16/10] w-[84%] shrink-0 snap-center overflow-hidden rounded-[26px] bg-gradient-to-br ${s.bg} p-5 text-white shadow-[0_12px_24px_-14px_rgba(6,78,54,.6)] transition-all duration-500 sm:aspect-[21/9] sm:p-8 ${on ? "scale-100 opacity-100" : "scale-[.93] opacity-60"}`}>
+              className={`group relative aspect-[16/10] w-[84%] shrink-0 snap-center overflow-hidden rounded-[26px] bg-gradient-to-br ${s.bg} p-5 text-white shadow-[0_12px_24px_-14px_rgba(58,15,30,.6)] transition-all duration-500 sm:aspect-[21/9] sm:p-8 ${on ? "scale-100 opacity-100" : "scale-[.93] opacity-60"}`}>
               {/* soft light blobs and a slow glass shine sweeping across */}
               <span className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-white/10 blur-sm" />
               <span className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-white/10" />

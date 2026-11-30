@@ -3,6 +3,7 @@ import { useRoute } from "./lib/router.js";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import BottomNav from "./components/BottomNav.jsx";
+import SkinBot from "./components/SkinBot.jsx";
 import Home from "./pages/Home.jsx";
 import Shop from "./pages/Shop.jsx";
 import Product from "./pages/Product.jsx";
@@ -27,6 +28,7 @@ export default function App() {
       <Header count={cart.count} />
       <main key={path} className="min-h-[70vh] animate-page-in">{page}</main>
       <Footer />
+      <SkinBot onAdd={cart.add} />
       <BottomNav path={path} count={cart.count} />
     </>
   );
