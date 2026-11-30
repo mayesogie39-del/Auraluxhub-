@@ -11,7 +11,9 @@
   --accent-shadow: rgba(111, 29, 52, .3);
   --badge: #f97316; --danger: #e5484d; --ok: #16a34a;
   --radius-img: 16px; --radius-tile: 22%;
-  --bar-h: 64px; --nav-h: 68px;
+  --bar-h: 58px; --nav-h: 68px;
+  /* how far the top row sits below the very top: the phone's notch area minus a little, so the icons are not too low */
+  --tb-top: max(calc(env(safe-area-inset-top, 0px) - 12px), 0px);
 }
 :root[data-theme="dark"] { --bg: #1c1f24; --card: #232830; --text: #f1f4f8; --text-muted: #9aa5b8; --border: rgba(255,255,255,.1); --accent-text: #e58aa3; }
 :root[data-theme="black"] { --bg: #000; --card: #0d0d0d; --text: #fff; --text-muted: #9aa5b8; --border: rgba(255,255,255,.12); --accent-text: #e58aa3; }
@@ -70,7 +72,7 @@ img { -webkit-user-drag: none; }
 .field::placeholder { color: var(--text-muted); }
 
 /* Top bar: flat. Icons sit directly on the page or banner (no discs). */
-.tb { transition: transform .25s ease; padding-top: env(safe-area-inset-top); }
+.tb { transition: transform .25s ease; padding-top: var(--tb-top); }
 .tb.solid { background: color-mix(in srgb, var(--bg) 96%, transparent); }
 .tb-btn, .wm { color: var(--text); filter: drop-shadow(0 0 6px var(--bg)); }
 .tb-pill { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
@@ -81,4 +83,11 @@ img { -webkit-user-drag: none; }
   .shimmer-live::after { animation: none; }
   .page { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* iPhone installed app, light theme: the status bar is see-through with white text, so a soft dark
+   strip under it keeps the clock and battery readable. Only on iPhone (class set in main.jsx). */
+.ios-standalone:not([data-theme="dark"]):not([data-theme="black"]) body::before {
+  content: ""; position: fixed; inset: 0 0 auto 0; height: calc(env(safe-area-inset-top, 0px) + 18px);
+  background: linear-gradient(rgba(0,0,0,.34), rgba(0,0,0,0)); pointer-events: none; z-index: 39;
 }

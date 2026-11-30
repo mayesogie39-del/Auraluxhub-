@@ -24,7 +24,7 @@ export default function Contact({ theme, setTheme }) {
   return (
     <div style={{ paddingBottom: "calc(var(--nav-h) + 2rem)" }}>
       {/* banner that melts into the page: the colour layer fades, the text sits above it */}
-      <div className="relative px-4 pb-24 pt-[calc(var(--bar-h)+env(safe-area-inset-top)+1.5rem)] text-white">
+      <div className="relative px-4 pb-24 pt-[calc(var(--bar-h)+var(--tb-top)+1.5rem)] text-white">
         <div aria-hidden="true" className="blend absolute inset-0 overflow-hidden" style={{ background: "var(--accent)" }}>
           <span className="absolute -right-10 top-10 h-52 w-52 rounded-full bg-white/10" />
           <span className="absolute -left-12 bottom-6 h-36 w-36 rounded-full bg-white/10" />

@@ -17,7 +17,7 @@ export default function TopBar({ path, scroll, count, theme, setTheme }) {
 
   return (
     <header className={`tb fixed inset-x-0 top-0 z-40 ${float ? "float" : "solid"} ${scroll.solid ? "solid" : ""} ${scroll.hidden ? "-translate-y-[115%]" : ""}`}>
-      <div className="mx-auto flex max-w-3xl items-center gap-2.5 px-3 py-2.5">
+      <div className="mx-auto flex max-w-3xl items-center gap-2.5 px-3 py-2">
         {isProduct ? (
           <>
             <a href={href("/shop")} onClick={(e) => { if (window.history.length > 1) { e.preventDefault(); window.history.back(); } }} aria-label="Back" className="tb-btn grid h-10 w-9 place-items-center"><BackIcon className="h-5 w-5" /></a>

@@ -34,7 +34,7 @@ export default function App() {
   return (
     <>
       <TopBar path={path} scroll={scroll} count={cart.count} theme={theme} setTheme={setTheme} />
-      <main key={path} className="page min-h-screen" style={{ paddingTop: floating ? 0 : "calc(var(--bar-h) + env(safe-area-inset-top))" }}>{page}</main>
+      <main key={path} className="page min-h-screen" style={{ paddingTop: floating ? 0 : "calc(var(--bar-h) + var(--tb-top))" }}>{page}</main>
       <InstallBanner navHidden={navHidden} />
       <BottomNav path={path} count={cart.count} hidden={navHidden} />
     </>
