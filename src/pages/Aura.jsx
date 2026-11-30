@@ -101,7 +101,7 @@ export default function Aura({ onAdd }) {
       <form onSubmit={(e) => { e.preventDefault(); send(); }} className="fixed inset-x-0 z-30 bg-page px-4 pt-2.5" style={{ bottom: "calc(var(--nav-h) + env(safe-area-inset-bottom))", paddingBottom: ".4rem" }}>
         <div className="mx-auto max-w-3xl">
           <div className="flex items-center gap-2 rounded-full border border-line py-1.5 pl-4 pr-1.5 focus-within:border-ink">
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Describe your skin or concern" aria-label="Message Aura" className="min-w-0 flex-1 bg-transparent py-1.5 text-[15px] outline-none placeholder:text-mute" />
+            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Describe your skin or concern" aria-label="Message Aura" className="min-w-0 flex-1 bg-transparent py-1.5 text-base outline-none placeholder:text-mute" />
             <button aria-label="Send" disabled={!text.trim() || typing} className="btn btn-primary !min-h-10 !w-10 !px-0"><SendIcon className="h-[18px] w-[18px]" /></button>
           </div>
           <p className="mt-1.5 text-center text-[10px] text-mute">General skincare guidance, not medical advice.</p>

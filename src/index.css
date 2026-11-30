@@ -65,7 +65,7 @@ img { -webkit-user-drag: none; }
 .btn:disabled { opacity: .45; }
 
 /* Inputs: transparent, hairline border, no glow */
-.field { width: 100%; background: transparent; border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); border-radius: 14px; padding: .8rem 1rem; font-size: .95rem; color: var(--text); outline: none; }
+.field { width: 100%; background: transparent; border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); border-radius: 14px; padding: .8rem 1rem; font-size: 16px; color: var(--text); outline: none; }
 .field:focus { border-color: var(--text); }
 .field::placeholder { color: var(--text-muted); }
 
