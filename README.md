@@ -15,7 +15,9 @@ npm run build    # production files in dist/
 
 - Products and prices: `src/data/products.js`
 - WhatsApp number and address: `src/lib/whatsapp.js`
-- Colours (red and green): `src/index.css`
+- Colours (green main, red for prices): `src/index.css`
+- Home banners: `src/pages/Home.jsx`
+- Pages: Home, Shop, Product, Cart, Reviews, Contact (`src/pages`)
 
 ## Deploy
 

@@ -1,35 +1,32 @@
+import Logo from "./Logo.jsx";
 import { ADDRESS, waLink } from "../lib/whatsapp.js";
+import { href } from "../lib/router.js";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-20 bg-slate-900 px-4 py-14 text-slate-300">
+    <footer className="mt-16 bg-leaf-900 px-4 pb-28 pt-12 text-leaf-100 md:pb-12">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
         <div>
-          <p className="font-display text-2xl font-bold text-white">
-            Aura Luxe <span className="text-brand-500">Hub</span>
-          </p>
-          <p className="mt-3 text-sm text-slate-400">Your beauty, our passion. Skincare, body care and fragrance, wholesale and retail.</p>
+          <Logo light />
+          <p className="mt-3 text-sm text-leaf-100/70">Your beauty, our passion. Skincare, body care and fragrance, wholesale and retail.</p>
         </div>
         <div>
-          <h3 className="font-semibold text-white">Contact us</h3>
-          <p className="mt-3 text-sm text-slate-400">Questions, custom orders or wholesale prices? Message us.</p>
-          <a
-            href={waLink("Hello Aura Luxe Hub, I have a question.")}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-leaf-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-leaf-700"
-          >
-            Message us on WhatsApp
-          </a>
+          <h3 className="font-semibold text-white">Quick links</h3>
+          <ul className="mt-3 space-y-2 text-sm text-leaf-100/80">
+            <li><a className="hover:text-white" href={href("/shop")}>Shop all products</a></li>
+            <li><a className="hover:text-white" href={href("/reviews")}>Leave a review</a></li>
+            <li><a className="hover:text-white" href={href("/contact")}>Contact us</a></li>
+          </ul>
         </div>
         <div>
           <h3 className="font-semibold text-white">Visit us</h3>
-          <p className="mt-3 text-sm text-slate-400">{ADDRESS}</p>
+          <p className="mt-3 text-sm text-leaf-100/80">{ADDRESS}</p>
+          <a href={waLink("Hello Aura Luxe Hub, I have a question.")} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full bg-leaf-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-leaf-600">
+            Message us on WhatsApp
+          </a>
         </div>
       </div>
-      <p className="mx-auto mt-10 max-w-6xl border-t border-white/10 pt-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Aura Luxe Hub. All rights reserved.
-      </p>
+      <p className="mx-auto mt-10 max-w-6xl border-t border-white/10 pt-6 text-center text-xs text-leaf-100/50">© {new Date().getFullYear()} Aura Luxe Hub. All rights reserved.</p>
     </footer>
   );
 }
