@@ -95,7 +95,7 @@ export default function Carousel({ onAdd }) {
               {/* the photo layer carries the blend; the text layer sits above it, unfaded */}
               <a href={s.to} tabIndex={clone ? -1 : 0} aria-label={s.title} className="blend absolute inset-0 block" style={{ background: "var(--accent)" }}>
                 <Img id={s.id} alt="" eager={idx === 0} className="h-full w-full" />
-                <span className="pointer-events-none absolute inset-0 bg-black/35" />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-black/35 to-black/65" />
               </a>
               <div className="pointer-events-none absolute inset-x-0 bottom-9 px-4 text-white">
                 <span className="mb-2 inline-block rounded bg-badge px-2 py-0.5 text-[10px] font-extrabold tracking-[.09em]">{s.tag}</span>

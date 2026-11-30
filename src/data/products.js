@@ -1,6 +1,7 @@
 // Photos live in /img/pNN.jpg (+ .webp) in this repo. Until those files exist the site
 // falls back to the original Aura Luxe Hub photo address below.
 export const IMG_BASE = "https://sensational-sunshine-c6ceee.netlify.app";
+export const PHOTO_V = "2";
 export const imgSrc = (id) => ({ webp: `img/${id}.webp`, jpg: `img/${id}.jpg`, remote: `${IMG_BASE}/img/${id}.jpg` });
 
 // [category, name, size, price in naira, variants]

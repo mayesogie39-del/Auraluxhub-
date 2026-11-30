@@ -53,7 +53,7 @@ img { -webkit-user-drag: none; }
 
 /* Loading: tinted placeholder with a silver streak gliding across. */
 .shimmer { background-color: color-mix(in srgb, var(--text) 11%, transparent); position: relative; overflow: hidden; }
-.shimmer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); background-size: 240% 100%; background-position: 100% 0; animation: shimmer 2s linear infinite; }
+.shimmer::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); background-size: 240% 100%; background-position: 100% 0; animation: shimmer 2s linear infinite; }
 @keyframes shimmer { to { background-position: 0 0; } }
 
 /* Buttons */
