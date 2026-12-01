@@ -91,8 +91,9 @@ export default function Carousel({ onAdd }) {
               {/* the photo layer carries the blend; the text layer sits above it, unfaded */}
               <a href={s.to} tabIndex={clone ? -1 : 0} aria-label={s.title} className="blend absolute inset-0 block" style={{ background: "var(--accent)" }}>
                 <Img id={s.id} alt="" eager={idx === 0} live className="h-full w-full" />
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-black/35 to-black/65" />
+                <span className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-black/15 via-black/35 to-black/65" />
               </a>
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0) 22%, rgba(0,0,0,.46) 62%, rgba(0,0,0,0) 100%)" }} />
               <div className="pointer-events-none absolute inset-x-0 bottom-9 px-4 text-white">
                 <span className="mb-2 inline-block rounded bg-badge px-2 py-0.5 text-[10px] font-extrabold tracking-[.09em]">{s.tag}</span>
                 <h2 className="line-clamp-2 max-w-[88%] text-[1.6rem] font-extrabold leading-tight drop-shadow">{s.title}</h2>
@@ -109,7 +110,7 @@ export default function Carousel({ onAdd }) {
                       className="btn btn-primary !min-h-11 !px-5 !text-sm"><CartIcon className="h-4 w-4" /> Add to cart</button>
                   )}
                   {p && s.kind === "product" && (
-                    <a href={s.to} tabIndex={clone ? -1 : 0} className="btn !min-h-11 !px-4 !text-sm border-[1.5px] border-white/80 text-white">View</a>
+                    <a href={s.to} tabIndex={clone ? -1 : 0} className="btn !min-h-11 !px-5 !text-sm border-[1.5px] border-white/90 bg-black/45 text-white">View</a>
                   )}
                 </div>
               </div>

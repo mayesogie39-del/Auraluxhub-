@@ -51,13 +51,13 @@ export default function PromoCarousel({ slides, interval = 5500 }) {
           return (
             <a key={i} href={s.to} aria-hidden={clone} tabIndex={clone ? -1 : 0}
               target={s.external ? "_blank" : undefined} rel={s.external ? "noreferrer" : undefined}
-              className="relative block h-[9.5rem] w-[86%] shrink-0 snap-start overflow-hidden rounded-[18px]" style={{ background: "var(--accent)" }}>
+              className="relative block aspect-[5/4] w-[86%] shrink-0 snap-start overflow-hidden rounded-[22px]" style={{ background: "var(--accent)" }}>
               <Img id={s.id} alt="" className="absolute inset-0 h-full w-full" />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
-              <span className="absolute inset-x-4 bottom-3 text-white">
+              <span className="absolute inset-0 z-[2] bg-gradient-to-t from-black/85 via-black/30 to-black/5" />
+              <span className="absolute inset-x-5 bottom-5 z-[3] text-white">
                 <span className="mb-1 inline-block rounded bg-badge px-2 py-0.5 text-[10px] font-extrabold tracking-[.09em]">{s.tag}</span>
-                <span className="block text-lg font-extrabold leading-tight">{s.title}</span>
-                <span className={`btn mt-2 !min-h-9 !px-4 !text-xs ${s.external ? "btn-ok" : "btn-primary"}`}>{s.cta} <ArrowIcon className="h-3.5 w-3.5" /></span>
+                <span className="mt-1 block text-[1.35rem] font-extrabold leading-tight">{s.title}</span>
+                <span className={`btn mt-3 !min-h-10 !px-5 !text-sm ${s.external ? "btn-ok" : "btn-primary"}`}>{s.cta} <ArrowIcon className="h-3.5 w-3.5" /></span>
               </span>
             </a>
           );
