@@ -91,3 +91,11 @@ img { -webkit-user-drag: none; }
   content: ""; position: fixed; inset: 0 0 auto 0; height: calc(env(safe-area-inset-top, 0px) + 18px);
   background: linear-gradient(rgba(0,0,0,.34), rgba(0,0,0,0)); pointer-events: none; z-index: 39;
 }
+
+/* Android: no fade at the very top of the hero. The status bar is painted the exact colour of the photo's top edge
+   (see statusbar.js), so the photo seems to begin at the top of the screen. The bottom still fades into the page. */
+.android .hero-photo { -webkit-mask-image: var(--mask-bottom); mask-image: var(--mask-bottom); -webkit-mask-composite: source-over; mask-composite: add; }
+/* white icons with a soft shadow over the photo (the page colour glow only makes sense on a plain page) */
+.android .tb.float:not(.solid) .tb-btn, .android .tb.float:not(.solid) .wm { color: #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,.65)); }
+.hero-top-fade { display: none; }
+.android .hero-top-fade { display: block; position: absolute; inset: 0 0 auto 0; height: 72px; background: linear-gradient(var(--hero-top, transparent), transparent); pointer-events: none; }

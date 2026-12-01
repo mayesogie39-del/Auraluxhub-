@@ -4,6 +4,7 @@ import { naira, waLink } from "../lib/whatsapp.js";
 import { href } from "../lib/router.js";
 import { products } from "../data/products.js";
 import { CartIcon } from "./Icons.jsx";
+import { isAndroid, setStatusColor, topColor } from "../lib/statusbar.js";
 
 const SAVED = "lv-hero-saved-v3";
 const REFRESH_MS = 10 * 60 * 1000; // new random products every 10 minutes
@@ -61,8 +62,33 @@ export default function Carousel({ onAdd }) {
         v.scrollLeft = 0;
         requestAnimationFrame(() => { v.style.scrollSnapType = ""; });
       }
+      paintStatus();
     }, 120);
   };
+
+  // Android: paint the status bar the colour of the current slide's top edge (only while at the top of the page)
+  const paintStatus = useCallback(() => {
+    if (!isAndroid()) return;
+    const v = vp.current;
+    if (!v) return;
+    if (window.scrollY > 120) { setStatusColor(null); return; }
+    const idx = Math.round(v.scrollLeft / w()) % n;
+    const img = v.children[idx]?.querySelector("img");
+    if (!img) { setStatusColor(null); return; }
+    const run = () => setStatusColor(topColor(img, v.clientWidth, v.clientHeight));
+    if (img.complete && img.naturalWidth) run();
+    else img.addEventListener("load", run, { once: true });
+  }, [n]);
+
+  useEffect(() => {
+    if (!isAndroid()) return;
+    paintStatus();
+    const t = setTimeout(paintStatus, 600);
+    window.addEventListener("scroll", paintStatus, { passive: true });
+    const mo = new MutationObserver(paintStatus); // theme switched
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => { clearTimeout(t); window.removeEventListener("scroll", paintStatus); mo.disconnect(); setStatusColor(null); };
+  }, [paintStatus]);
 
   const goTo = useCallback((i) => vp.current?.scrollTo({ left: i * w(), behavior: "smooth" }), []);
 
@@ -89,11 +115,12 @@ export default function Carousel({ onAdd }) {
           return (
             <div key={idx} aria-hidden={clone} className="relative h-full w-full shrink-0 snap-start overflow-hidden">
               {/* the photo layer carries the blend; the text layer sits above it, unfaded */}
-              <a href={s.to} tabIndex={clone ? -1 : 0} aria-label={s.title} className="blend absolute inset-0 block" style={{ background: "var(--accent)" }}>
+              <a href={s.to} tabIndex={clone ? -1 : 0} aria-label={s.title} className="blend hero-photo absolute inset-0 block" style={{ background: "var(--accent)" }}>
                 <Img id={s.id} alt="" eager={idx === 0} live className="h-full w-full" />
                 <span className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-black/15 via-black/35 to-black/65" />
               </a>
               <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0) 22%, rgba(0,0,0,.46) 62%, rgba(0,0,0,0) 100%)" }} />
+              <span aria-hidden="true" className="hero-top-fade" />
               <div className="pointer-events-none absolute inset-x-0 bottom-9 px-4 text-white">
                 <span className="mb-2 inline-block rounded bg-badge px-2 py-0.5 text-[10px] font-extrabold tracking-[.09em]">{s.tag}</span>
                 <h2 className="line-clamp-2 max-w-[88%] text-[1.6rem] font-extrabold leading-tight drop-shadow">{s.title}</h2>

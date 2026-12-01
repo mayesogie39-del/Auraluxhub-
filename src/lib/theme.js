@@ -10,11 +10,15 @@ export function resolve(pref) {
 
 export function applyTheme(pref) {
   const t = resolve(pref);
-  document.documentElement.setAttribute("data-theme", t);
+  // only touch the attribute when it really changes (writing the same value still counts as a change for observers)
+  if (document.documentElement.getAttribute("data-theme") !== t) document.documentElement.setAttribute("data-theme", t);
   let m = document.querySelector('meta[name="theme-color"]');
   if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
   m.content = META[t];
 }
+
+// page background colour of the theme that is currently shown
+export function pageColor() { return META[document.documentElement.getAttribute("data-theme")] || META.light; }
 
 export function readPref() {
   try { return localStorage.getItem(KEY) || "auto"; } catch { return "auto"; }
