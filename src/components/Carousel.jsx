@@ -4,7 +4,7 @@ import { naira, waLink } from "../lib/whatsapp.js";
 import { href } from "../lib/router.js";
 import { products } from "../data/products.js";
 import { CartIcon } from "./Icons.jsx";
-import { isAndroid, setStatusColor, topColor } from "../lib/statusbar.js";
+import { isAndroid, setStatusColor, topColor, mix, rgbHex } from "../lib/statusbar.js";
 
 const SAVED = "lv-hero-saved-v3";
 const REFRESH_MS = 10 * 60 * 1000; // new random products every 10 minutes
@@ -62,33 +62,69 @@ export default function Carousel({ onAdd }) {
         v.scrollLeft = 0;
         requestAnimationFrame(() => { v.style.scrollSnapType = ""; });
       }
-      paintStatus();
     }, 120);
   };
 
-  // Android: paint the status bar the colour of the current slide's top edge (only while at the top of the page)
+  // Android: the status bar follows the carousel continuously. Every slide's top-edge colour is sampled once,
+  // then on every frame of the swipe the status bar gets the blend of the two slides on screen, in proportion to
+  // how far the carousel has moved. So the bar and the photo change together, not one after the other.
+  const [tops, setTops] = useState([]);
+  const topsRef = useRef([]);
+
+  const sampleAll = useCallback(() => {
+    const v = vp.current;
+    if (!v || !isAndroid()) return;
+    let changed = false;
+    for (let i = 0; i < n; i++) {
+      if (topsRef.current[i]) continue;
+      const img = v.children[i]?.querySelector("img");
+      if (img && img.complete && img.naturalWidth) {
+        const c = topColor(img, v.clientWidth, v.clientHeight);
+        if (c) { topsRef.current[i] = c; changed = true; }
+      }
+    }
+    if (changed) setTops([...topsRef.current]);
+  }, [n]);
+
+  const frame = useRef(0);
   const paintStatus = useCallback(() => {
     if (!isAndroid()) return;
-    const v = vp.current;
-    if (!v) return;
-    if (window.scrollY > 120) { setStatusColor(null); return; }
-    const idx = Math.round(v.scrollLeft / w()) % n;
-    const img = v.children[idx]?.querySelector("img");
-    if (!img) { setStatusColor(null); return; }
-    const run = () => setStatusColor(topColor(img, v.clientWidth, v.clientHeight));
-    if (img.complete && img.naturalWidth) run();
-    else img.addEventListener("load", run, { once: true });
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const v = vp.current;
+      if (!v) return;
+      const col = topsRef.current;
+      if (window.scrollY > 120 || !col.length) { setStatusColor(null); return; }
+      const pos = v.scrollLeft / w();
+      const i0 = Math.floor(pos), t = pos - i0;
+      const a = col[i0 % n] || col[(i0 + 1) % n];
+      const b = col[(i0 + 1) % n] || a;
+      if (!a) { setStatusColor(null); return; }
+      setStatusColor(mix(a, b, t));
+    });
   }, [n]);
 
   useEffect(() => {
     if (!isAndroid()) return;
-    paintStatus();
-    const t = setTimeout(paintStatus, 600);
+    const v = vp.current;
+    const tick = () => { sampleAll(); paintStatus(); };
+    tick();
+    const timers = [200, 600, 1500, 3500].map((ms) => setTimeout(tick, ms)); // photos finish loading at different times
     window.addEventListener("scroll", paintStatus, { passive: true });
+    v.addEventListener("scroll", paintStatus, { passive: true });
+    v.addEventListener("load", tick, true);
     const mo = new MutationObserver(paintStatus); // theme switched
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => { clearTimeout(t); window.removeEventListener("scroll", paintStatus); mo.disconnect(); setStatusColor(null); };
-  }, [paintStatus]);
+    return () => {
+      timers.forEach(clearTimeout);
+      cancelAnimationFrame(frame.current);
+      window.removeEventListener("scroll", paintStatus);
+      v.removeEventListener("scroll", paintStatus);
+      v.removeEventListener("load", tick, true);
+      mo.disconnect();
+      setStatusColor(null);
+    };
+  }, [paintStatus, sampleAll]);
 
   const goTo = useCallback((i) => vp.current?.scrollTo({ left: i * w(), behavior: "smooth" }), []);
 
@@ -116,11 +152,11 @@ export default function Carousel({ onAdd }) {
             <div key={idx} aria-hidden={clone} className="relative h-full w-full shrink-0 snap-start overflow-hidden">
               {/* the photo layer carries the blend; the text layer sits above it, unfaded */}
               <a href={s.to} tabIndex={clone ? -1 : 0} aria-label={s.title} className="blend hero-photo absolute inset-0 block" style={{ background: "var(--accent)" }}>
-                <Img id={s.id} alt="" eager={idx === 0} live className="h-full w-full" />
+                <Img id={s.id} alt="" eager live className="h-full w-full" />
                 <span className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-black/15 via-black/35 to-black/65" />
               </a>
               <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0) 22%, rgba(0,0,0,.46) 62%, rgba(0,0,0,0) 100%)" }} />
-              <span aria-hidden="true" className="hero-top-fade" />
+              <span aria-hidden="true" className="hero-top-fade" style={tops[idx % n] ? { background: `linear-gradient(${rgbHex(tops[idx % n])}, transparent)` } : undefined} />
               <div className="pointer-events-none absolute inset-x-0 bottom-9 px-4 text-white">
                 <span className="mb-2 inline-block rounded bg-badge px-2 py-0.5 text-[10px] font-extrabold tracking-[.09em]">{s.tag}</span>
                 <h2 className="line-clamp-2 max-w-[88%] text-[1.6rem] font-extrabold leading-tight drop-shadow">{s.title}</h2>

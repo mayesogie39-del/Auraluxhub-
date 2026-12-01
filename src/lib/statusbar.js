@@ -5,15 +5,17 @@ import { pageColor } from "./theme.js";
 // edge, with no fade, so the photo seems to start right at the top of the screen.
 export const isAndroid = () => /android/i.test(navigator.userAgent);
 
-const hex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0");
+export const hex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0");
+
+export const rgbHex = (c) => `#${hex(c[0])}${hex(c[1])}${hex(c[2])}`;
+export const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
 export function setStatusColor(rgb) {
   let m = document.querySelector('meta[name="theme-color"]');
   if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
   const next = rgb ? `#${hex(rgb[0])}${hex(rgb[1])}${hex(rgb[2])}` : pageColor(); // null = back to the page colour
   if (m.content !== next) m.content = next;
-  // the carousel fades from this same colour into the photo, so the join is seamless
-  document.documentElement.style.setProperty("--hero-top", rgb ? next : "transparent");
+
 }
 
 // Average colour of the top strip of what is visible of a cover-cropped image in a box of bw x bh.

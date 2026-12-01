@@ -98,4 +98,4 @@ img { -webkit-user-drag: none; }
 /* white icons with a soft shadow over the photo (the page colour glow only makes sense on a plain page) */
 .android .tb.float:not(.solid) .tb-btn, .android .tb.float:not(.solid) .wm { color: #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,.65)); }
 .hero-top-fade { display: none; }
-.android .hero-top-fade { display: block; position: absolute; inset: 0 0 auto 0; height: 72px; background: linear-gradient(var(--hero-top, transparent), transparent); pointer-events: none; }
+.android .hero-top-fade { display: block; position: absolute; inset: 0 0 auto 0; height: 72px; pointer-events: none; }
