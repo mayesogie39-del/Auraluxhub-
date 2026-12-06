@@ -532,5 +532,19 @@
     "size": "250 ml",
     "price": 4000,
     "variants": []
+  },
+  {
+    "id": "p60",
+    "category": "Body scrub",
+    "name": "Kuu SPA bath scrub",
+    "size": "450ml",
+    "price": 4500,
+    "variants": [
+      "Rose",
+      "Charcoal",
+      "Turmeric",
+      "Cocoa"
+    ],
+    "v": "mxcfn8so"
   }
 ]
