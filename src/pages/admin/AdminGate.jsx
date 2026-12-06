@@ -23,9 +23,8 @@ const Field = ({ label, ...p }) => (
 
 export default function AdminGate({ onUnlocked }) {
   const setup = !hasAccount();
-  const [email, setEmail] = useState(savedEmail());
+  const [email, setEmail] = useState(savedEmail() || "Mary");
   const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -46,7 +45,6 @@ export default function AdminGate({ onUnlocked }) {
     setError("");
     if (email.trim().length < 2) return setError("Enter a username or email.");
     if (password.length < 6) return setError("Choose a password with at least 6 characters.");
-    if (password !== confirm) return setError("The two passwords don't match.");
     if (!key.trim()) return setError("Paste your GitHub key.");
     setBusy(true);
     try {
@@ -76,7 +74,6 @@ export default function AdminGate({ onUnlocked }) {
         <Field label={setup ? "Choose a password" : "Password"} type="password" autoComplete={setup ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={setup ? "At least 6 characters" : "Your password"} required />
         {setup && (
           <>
-            <Field label="Repeat password" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type it again" required />
             <Field label="GitHub key" type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder="github_pat_…" required />
             <details className="group rounded-2xl border border-line px-4 py-3 text-sm">
               <summary className="flex cursor-pointer list-none items-center justify-between font-bold">
