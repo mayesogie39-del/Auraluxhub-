@@ -13,14 +13,14 @@ async function deriveKey(password, salt) {
 }
 
 export const hasAccount = () => { try { return !!localStorage.getItem(STORE); } catch { return false; } };
-export const savedEmail = () => { try { return JSON.parse(localStorage.getItem(STORE) || "{}").email || ""; } catch { return ""; } };
+export const savedEmail = () => { try { const r = JSON.parse(localStorage.getItem(STORE) || "{}"); return r.name || r.email || ""; } catch { return ""; } };
 
 export async function createAccount(email, password, token) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const key = await deriveKey(password, salt);
   const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(token));
-  localStorage.setItem(STORE, JSON.stringify({ email: email.trim().toLowerCase(), salt: b64(salt), iv: b64(iv), ct: b64(ct) }));
+  localStorage.setItem(STORE, JSON.stringify({ name: email.trim(), email: email.trim().toLowerCase(), salt: b64(salt), iv: b64(iv), ct: b64(ct) }));
 }
 
 // returns the key, or throws "email" / "password"

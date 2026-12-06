@@ -35,17 +35,17 @@ export default function AdminGate({ onUnlocked }) {
     setError(""); setBusy(true);
     try {
       const token = await unlock(email, password);
-      onUnlocked(token, email.trim().toLowerCase());
+      onUnlocked(token, savedEmail() || email.trim());
     } catch (err) {
-      setError(err.message === "email" ? "That email isn't the one saved on this device." : "Wrong password. Please try again.");
+      setError(err.message === "email" ? "That username isn't the one saved on this device." : "Wrong password. Please try again.");
     } finally { setBusy(false); }
   };
 
   const create = async (e) => {
     e.preventDefault();
     setError("");
-    if (!/^\S+@\S+\.\S+$/.test(email)) return setError("Enter a valid email address.");
-    if (password.length < 8) return setError("Choose a password with at least 8 characters.");
+    if (email.trim().length < 2) return setError("Enter a username or email.");
+    if (password.length < 6) return setError("Choose a password with at least 6 characters.");
     if (password !== confirm) return setError("The two passwords don't match.");
     if (!key.trim()) return setError("Paste your GitHub key.");
     setBusy(true);
@@ -53,7 +53,7 @@ export default function AdminGate({ onUnlocked }) {
       const token = key.trim();
       await checkKey(token);
       await createAccount(email, password, token);
-      onUnlocked(token, email.trim().toLowerCase());
+      onUnlocked(token, email.trim());
     } catch (err) {
       setError(err.message || "Couldn't check that key.");
     } finally { setBusy(false); }
@@ -72,8 +72,8 @@ export default function AdminGate({ onUnlocked }) {
       </p>
 
       <form onSubmit={setup ? create : signIn} className="mt-7 space-y-4">
-        <Field label="Admin email" type="email" autoComplete="username" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
-        <Field label={setup ? "Choose a password" : "Password"} type="password" autoComplete={setup ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={setup ? "At least 8 characters" : "Your password"} required />
+        <Field label="Username or email" type="text" autoComplete="username" autoCapitalize="none" autoCorrect="off" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your username" required />
+        <Field label={setup ? "Choose a password" : "Password"} type="password" autoComplete={setup ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={setup ? "At least 6 characters" : "Your password"} required />
         {setup && (
           <>
             <Field label="Repeat password" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type it again" required />
