@@ -9,6 +9,7 @@ import { isAndroid, setStatusColor, topColor, mix, rgbHex } from "../lib/statusb
 const SAVED = "lv-hero-saved-v3";
 const REFRESH_MS = 10 * 60 * 1000; // new random products every 10 minutes
 const byId = (id) => products.find((p) => p.id === id);
+const safeId = (id) => (byId(id) ? id : products[0]?.id || id);
 
 function seeded(seed) {
   let a = seed >>> 0;
@@ -23,7 +24,7 @@ function buildSlides() {
   const bucket = Math.floor(Date.now() / REFRESH_MS);
   try {
     const raw = JSON.parse(localStorage.getItem(SAVED) || "null");
-    if (raw && raw.bucket === bucket) return raw.slides;
+    if (raw && raw.bucket === bucket && raw.slides.every((x) => byId(x.id))) return raw.slides;
   } catch { /* ignore */ }
   const rnd = seeded(bucket * 2654435761);
   const pool = [...products].sort(() => rnd() - 0.5).slice(0, 5);
@@ -152,7 +153,7 @@ export default function Carousel({ onAdd }) {
             <div key={idx} aria-hidden={clone} className="relative h-full w-full shrink-0 snap-start overflow-hidden">
               {/* the photo layer carries the blend; the text layer sits above it, unfaded */}
               <a href={s.to} tabIndex={clone ? -1 : 0} aria-label={s.title} className="blend hero-photo absolute inset-0 block" style={{ background: "var(--accent)" }}>
-                <Img id={s.id} alt="" eager live className="h-full w-full" />
+                <Img id={safeId(s.id)} alt="" eager live className="h-full w-full" />
                 <span className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-black/15 via-black/35 to-black/65" />
               </a>
               <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0) 22%, rgba(0,0,0,.46) 62%, rgba(0,0,0,0) 100%)" }} />

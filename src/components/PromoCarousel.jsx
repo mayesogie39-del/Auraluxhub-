@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Img from "./Img.jsx";
+import { products } from "../data/products.js";
 import { ArrowIcon } from "./Icons.jsx";
 
 // One sideways carousel of promo cards. Auto-advances, loops endlessly, swipe any time.
@@ -52,7 +53,7 @@ export default function PromoCarousel({ slides, interval = 5500 }) {
             <a key={i} href={s.to} aria-hidden={clone} tabIndex={clone ? -1 : 0}
               target={s.external ? "_blank" : undefined} rel={s.external ? "noreferrer" : undefined}
               className="relative block aspect-[5/4] w-[86%] shrink-0 snap-start overflow-hidden rounded-[22px]" style={{ background: "var(--accent)" }}>
-              <Img id={s.id} alt="" className="absolute inset-0 h-full w-full" />
+              <Img id={products.some((p) => p.id === s.id) ? s.id : products[0]?.id} alt="" className="absolute inset-0 h-full w-full" />
               <span className="absolute inset-0 z-[2] bg-gradient-to-t from-black/85 via-black/30 to-black/5" />
               <span className="absolute inset-x-5 bottom-5 z-[3] text-white">
                 <span className="mb-1 inline-block rounded bg-badge px-2 py-0.5 text-[10px] font-extrabold tracking-[.09em]">{s.tag}</span>

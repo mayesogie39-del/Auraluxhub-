@@ -67,9 +67,64 @@ const rows = [
   ["Deodorant", "Confetti London Wish Perfumed Deodorant Body Spray", "250 ml", 4000],
 ];
 
-export const products = rows.map(([category, name, size, price, variants = []], i) => {
-  const n = String(i + 1).padStart(2, "0");
-  return { id: `p${n}`, category, name, size, price, variants, image: `img/p${n}.jpg` };
+const bundled = rows.map(([category, name, size, price, variants = []], i) => ({
+  id: `p${String(i + 1).padStart(2, "0")}`, category, name, size, price, variants,
+}));
+export const bundledProducts = bundled;
+
+// The live list. It starts as the built-in list, then loadProducts() swaps in data/products.json,
+// which the admin page edits. The arrays are filled in place so every import keeps working.
+export const products = [];
+export const categories = ["All"];
+const versions = new Map();
+
+const clean = (p) => ({
+  id: String(p.id),
+  category: String(p.category || "Other"),
+  name: String(p.name || ""),
+  size: String(p.size || ""),
+  price: Number(p.price) || 0,
+  variants: Array.isArray(p.variants) ? p.variants.map(String).filter(Boolean) : [],
+  v: p.v ? String(p.v) : "",
 });
 
-export const categories = ["All", ...Array.from(new Set(products.map((p) => p.category)))];
+export function setProducts(list) {
+  const next = list.map(clean).filter((p) => p.id && p.name);
+  products.length = 0;
+  versions.clear();
+  next.forEach((p) => { products.push({ ...p, image: `img/${p.id}.jpg` }); if (p.v) versions.set(p.id, p.v); });
+  categories.length = 1;
+  Array.from(new Set(products.map((p) => p.category))).forEach((c) => categories.push(c));
+}
+
+// version string for a photo address, so a replaced photo is not shown from an old copy
+export const photoVersion = (id) => PHOTO_V + (versions.get(id) || "");
+
+setProducts(bundled);
+
+const CACHE = "aura-products-v1";
+const URL_JSON = "data/products.json";
+
+function readCache() {
+  try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); return Array.isArray(c) && c.length ? c : null; } catch { return null; }
+}
+
+// Loads the product list from data/products.json (edited by the admin page). Uses the saved copy from the last
+// visit right away if the network is slow, so the shop never waits long or shows an empty page.
+export async function loadProducts(timeoutMs = 900) {
+  const cached = readCache();
+  const fetchIt = fetch(`${URL_JSON}?t=${Math.floor(Date.now() / 30000)}`, { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((list) => {
+      if (!Array.isArray(list) || !list.length) throw new Error("empty");
+      try { localStorage.setItem(CACHE, JSON.stringify(list)); } catch { /* ignore */ }
+      return list;
+    });
+  const timeout = new Promise((resolve) => setTimeout(() => resolve(null), timeoutMs));
+  let list = null;
+  try { list = await Promise.race([fetchIt, timeout]); } catch { list = null; }
+  fetchIt.catch(() => {}); // late failures are fine
+  if (!list) list = cached;
+  if (list) setProducts(list);
+  return products;
+}

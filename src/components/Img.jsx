@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { imgSrc, PHOTO_V } from "../data/products.js";
+import { imgSrc, photoVersion } from "../data/products.js";
 
 // Product photo, kept deliberately simple so it works on every phone and browser:
 // a plain <img> (no picture/webp tricks). If it fails it retries once with a fresh address
@@ -22,8 +22,8 @@ export default function Img({ id, alt = "", className = "", eager = false, live 
     else setStage(3);
   };
 
-  const src = stage === 0 ? `${s.jpg}?v=${PHOTO_V}`
-    : stage === 1 ? `${s.jpg}?v=${PHOTO_V}&r=${Date.now()}`
+  const src = stage === 0 ? `${s.jpg}?v=${photoVersion(id)}`
+    : stage === 1 ? `${s.jpg}?v=${photoVersion(id)}&r=${Date.now()}`
     : `${s.remote}`;
 
   if (stage === 3) {

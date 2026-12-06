@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import useCart from "./hooks/useCart.js";
 import useScroll from "./hooks/useScroll.js";
 import { useRoute } from "./lib/router.js";
@@ -13,11 +14,18 @@ import Aura from "./pages/Aura.jsx";
 import Contact from "./pages/Contact.jsx";
 import Reviews from "./pages/Reviews.jsx";
 
+const Admin = lazy(() => import("./pages/admin/Admin.jsx"));
+
 export default function App() {
   const cart = useCart();
   const scroll = useScroll();
   const { path, query } = useRoute();
   const [theme, setTheme] = useTheme();
+
+  // the admin page is a separate, plain screen: no shop bars
+  if (path.startsWith("/admin")) {
+    return <Suspense fallback={<div className="grid min-h-screen place-items-center text-sm text-mute">Loading…</div>}><Admin /></Suspense>;
+  }
 
   const floating = path === "/" || path === "/contact" || path.startsWith("/product/");
   const navHidden = scroll.hidden && path !== "/aura";

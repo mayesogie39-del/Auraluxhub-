@@ -1,0 +1,536 @@
+[
+  {
+    "id": "p01",
+    "category": "Face Moisturiser",
+    "name": "Skin1004 Centella Tone Brightening Capsule Cream",
+    "size": "75 ml",
+    "price": 18000,
+    "variants": []
+  },
+  {
+    "id": "p02",
+    "category": "Body Tools",
+    "name": "Pure Beauty Exfoliating Bath Glove",
+    "size": "",
+    "price": 2000,
+    "variants": []
+  },
+  {
+    "id": "p03",
+    "category": "Body Wash",
+    "name": "Naturium The Smoother Glycolic Acid Body Wash",
+    "size": "500 ml",
+    "price": 40000,
+    "variants": []
+  },
+  {
+    "id": "p04",
+    "category": "Cleanser",
+    "name": "Face Facts Ceramide Foaming Cleanser",
+    "size": "400 ml",
+    "price": 8000,
+    "variants": []
+  },
+  {
+    "id": "p05",
+    "category": "Body Lotion",
+    "name": "Nubiance Anti-Dark Spot Body Lotion",
+    "size": "500 ml",
+    "price": 34000,
+    "variants": []
+  },
+  {
+    "id": "p06",
+    "category": "Body Oil",
+    "name": "Veet Gold Turmeric Super Whitening Oil",
+    "size": "200 ml",
+    "price": 5000,
+    "variants": []
+  },
+  {
+    "id": "p07",
+    "category": "Serum & Treatment",
+    "name": "Skin1004 Centella Tone Brightening Capsule Ampoule",
+    "size": "50 ml",
+    "price": 17000,
+    "variants": []
+  },
+  {
+    "id": "p08",
+    "category": "Body Lotion",
+    "name": "EOS Shea Better 24H Moisture Body Lotion, Jasmine Peach",
+    "size": "473 ml",
+    "price": 21000,
+    "variants": []
+  },
+  {
+    "id": "p09",
+    "category": "Body Lotion",
+    "name": "EOS Shea Better 24H Moisture Body Lotion, Vanilla Cashmere",
+    "size": "473 ml",
+    "price": 21000,
+    "variants": []
+  },
+  {
+    "id": "p10",
+    "category": "Cleanser",
+    "name": "Skin1004 Centella Tone Brightening Cleansing Gel Foam",
+    "size": "125 ml",
+    "price": 20000,
+    "variants": []
+  },
+  {
+    "id": "p11",
+    "category": "Serum & Treatment",
+    "name": "Axis-Y PHA Resurfacing Peel",
+    "size": "50 ml",
+    "price": 15500,
+    "variants": []
+  },
+  {
+    "id": "p12",
+    "category": "Fragrance",
+    "name": "Castle Bejar Prive Rumor Eau de Parfum",
+    "size": "100 ml",
+    "price": 18000,
+    "variants": []
+  },
+  {
+    "id": "p13",
+    "category": "Body Oil",
+    "name": "Veet Gold Retinol Body Corrector Oil",
+    "size": "200 ml",
+    "price": 5000,
+    "variants": []
+  },
+  {
+    "id": "p14",
+    "category": "Toner",
+    "name": "Axis-Y Dark Spot Correcting Glow Toner",
+    "size": "125 ml",
+    "price": 18000,
+    "variants": []
+  },
+  {
+    "id": "p15",
+    "category": "Toner",
+    "name": "Sadoer Collagen Anti-Aging Face Toner",
+    "size": "120 ml",
+    "price": 28000,
+    "variants": []
+  },
+  {
+    "id": "p16",
+    "category": "Body Lotion",
+    "name": "Topicrem Mela Unifying Ultra-Moisturizing Milk",
+    "size": "500 ml",
+    "price": 66000,
+    "variants": []
+  },
+  {
+    "id": "p17",
+    "category": "Cleanser",
+    "name": "Face Facts Ceramide Oil Control Foaming Cleanser",
+    "size": "200 ml",
+    "price": 7500,
+    "variants": []
+  },
+  {
+    "id": "p18",
+    "category": "Body Lotion",
+    "name": "La Roche-Posay Lipikar AP+M Triple-Action Balm 72H",
+    "size": "400 ml",
+    "price": 31000,
+    "variants": []
+  },
+  {
+    "id": "p19",
+    "category": "Body Lotion",
+    "name": "Naturium Bio-Lipid Restoring Body Lotion",
+    "size": "414 ml",
+    "price": 42000,
+    "variants": []
+  },
+  {
+    "id": "p20",
+    "category": "Serum & Treatment",
+    "name": "Axis-Y Dark Spot Correcting Glow Serum",
+    "size": "50 ml",
+    "price": 15500,
+    "variants": []
+  },
+  {
+    "id": "p21",
+    "category": "Toner",
+    "name": "Estelin 5D HA Moisturizing Toner (Hyaluronic Acid)",
+    "size": "",
+    "price": 6000,
+    "variants": []
+  },
+  {
+    "id": "p22",
+    "category": "Body Wash",
+    "name": "St. Ives Body Wash",
+    "size": "650 ml",
+    "price": 7500,
+    "variants": [
+      "Vanilla & Oat Milk",
+      "Pink Lemon & Mandarin Orange",
+      "Sea Salt & Pacific Kelp"
+    ]
+  },
+  {
+    "id": "p23",
+    "category": "Toner",
+    "name": "Estelin NA Whitening Toner",
+    "size": "",
+    "price": 6000,
+    "variants": []
+  },
+  {
+    "id": "p24",
+    "category": "Body Wash",
+    "name": "Dove Body Wash",
+    "size": "750 ml",
+    "price": 8000,
+    "variants": [
+      "Pampering (Shea Butter & Vanilla)",
+      "Relaxing (Jasmine & Coconut Milk)",
+      "Glowing (Rice Water & Lotus Flower)"
+    ]
+  },
+  {
+    "id": "p25",
+    "category": "Sun Care",
+    "name": "Nivea UV Super Water Gel SPF 50 PA+++",
+    "size": "",
+    "price": 17000,
+    "variants": []
+  },
+  {
+    "id": "p26",
+    "category": "Body Wash",
+    "name": "Beauty Routine Shower Gel with Walnut Scrub",
+    "size": "800 ml",
+    "price": 8000,
+    "variants": [
+      "Orange Extract Vitamin C (Brightening)",
+      "Rose Extract Kojic Acid (Even Tone)",
+      "Coconut Glutathione (Natural Glow)"
+    ]
+  },
+  {
+    "id": "p27",
+    "category": "Toner",
+    "name": "Estelin VC Brightening Toner (Vitamin C)",
+    "size": "",
+    "price": 6000,
+    "variants": []
+  },
+  {
+    "id": "p28",
+    "category": "Toner",
+    "name": "Estelin VA Age-Defying Toner",
+    "size": "",
+    "price": 6000,
+    "variants": []
+  },
+  {
+    "id": "p29",
+    "category": "Body Wash",
+    "name": "Skin By Zaron Vitamin C Body Wash",
+    "size": "650 ml",
+    "price": 14000,
+    "variants": []
+  },
+  {
+    "id": "p30",
+    "category": "Toner",
+    "name": "Estelin CE Repair Toner (Ceramide)",
+    "size": "",
+    "price": 6000,
+    "variants": []
+  },
+  {
+    "id": "p31",
+    "category": "Toner",
+    "name": "Estelin AHA Rejuvenate Toner",
+    "size": "",
+    "price": 6000,
+    "variants": []
+  },
+  {
+    "id": "p32",
+    "category": "Body Wash",
+    "name": "Clini-tone All-Over Glow Body Wash",
+    "size": "1000 ml",
+    "price": 9000,
+    "variants": [
+      "Radiant Vitamin C + Kojic Acid",
+      "Deep Moisturizing (Shea Butter)",
+      "Mild Lightening (Glutathione)"
+    ]
+  },
+  {
+    "id": "p33",
+    "category": "Body Lotion",
+    "name": "Skin By Zaron Vitamin C Brightening Body Lotion",
+    "size": "500 ml",
+    "price": 15000,
+    "variants": []
+  },
+  {
+    "id": "p34",
+    "category": "Body Lotion",
+    "name": "Eucerin Intensive Repair Lotion",
+    "size": "500 ml",
+    "price": 21000,
+    "variants": []
+  },
+  {
+    "id": "p35",
+    "category": "Body Wash",
+    "name": "Medix 5.5 Body Wash",
+    "size": "444 ml",
+    "price": 21000,
+    "variants": [
+      "Vitamin C + Niacinamide (Radiant Glow)",
+      "Glycolic + Lactic Acid (Skin Perfecting)"
+    ]
+  },
+  {
+    "id": "p36",
+    "category": "Body Lotion",
+    "name": "Clini-tone Body Butter Lotion",
+    "size": "400 ml",
+    "price": 8500,
+    "variants": [
+      "Butter Milk (Lactic Acid)",
+      "Radiant Vitamin C + Kojic Acid",
+      "Deep Moisturizing (Shea Butter)"
+    ]
+  },
+  {
+    "id": "p37",
+    "category": "Body Lotion",
+    "name": "St. Ives Body Lotion",
+    "size": "621 ml",
+    "price": 7000,
+    "variants": [
+      "Renewing (Collagen & Elastin)",
+      "Hydrating (Vitamin E & Avocado)",
+      "Smoothing (Rose & Argan Oil)"
+    ]
+  },
+  {
+    "id": "p38",
+    "category": "Body Lotion",
+    "name": "Advanced Korean Skin Bright & Moisture Body Lotion",
+    "size": "500 ml",
+    "price": 16000,
+    "variants": []
+  },
+  {
+    "id": "p39",
+    "category": "Body Lotion",
+    "name": "Medix 5.5 Vitamin C + Turmeric Body Cream",
+    "size": "444 ml",
+    "price": 21000,
+    "variants": []
+  },
+  {
+    "id": "p40",
+    "category": "Body Lotion",
+    "name": "Aqua Rich Body Lotion",
+    "size": "500 ml",
+    "price": 11000,
+    "variants": [
+      "Glow",
+      "Bright + Balance",
+      "Hydrating + Bright",
+      "Hydrate + Protect (Ceramide)"
+    ]
+  },
+  {
+    "id": "p41",
+    "category": "Deodorant",
+    "name": "Suger Perfumed Deodorant Body Spray",
+    "size": "200 ml",
+    "price": 3500,
+    "variants": [
+      "Suger Candy (red)",
+      "Suger (black)"
+    ]
+  },
+  {
+    "id": "p42",
+    "category": "Deodorant",
+    "name": "Rexona Advanced Protection Antibacterial 72H Anti-Perspirant Spray",
+    "size": "",
+    "price": 4500,
+    "variants": []
+  },
+  {
+    "id": "p43",
+    "category": "Deodorant",
+    "name": "Riggs London & Nivea Men Roll-On Deodorant",
+    "size": "",
+    "price": 2200,
+    "variants": [
+      "Riggs London Legend 48H",
+      "Nivea Men Dry Impact 72H"
+    ]
+  },
+  {
+    "id": "p44",
+    "category": "Deodorant",
+    "name": "Rexona MotionSense Antibacterial Protection 48H Anti-Perspirant Spray",
+    "size": "",
+    "price": 4500,
+    "variants": []
+  },
+  {
+    "id": "p45",
+    "category": "Deodorant",
+    "name": "Riggs London For Kids Perfumed Deodorant Body Spray",
+    "size": "150 ml",
+    "price": 2500,
+    "variants": [
+      "Little Champs (yellow)",
+      "Lil Aviator (blue)"
+    ]
+  },
+  {
+    "id": "p46",
+    "category": "Deodorant",
+    "name": "Old Spice Fresh High Endurance Deodorant Stick (Pack of 3)",
+    "size": "3 x 63 g",
+    "price": 6000,
+    "variants": []
+  },
+  {
+    "id": "p47",
+    "category": "Deodorant",
+    "name": "Brut Original Deodorant Spray",
+    "size": "",
+    "price": 4000,
+    "variants": []
+  },
+  {
+    "id": "p48",
+    "category": "Deodorant",
+    "name": "Storm Kids Perfumed Deodorant Body Spray",
+    "size": "150 ml",
+    "price": 2500,
+    "variants": [
+      "Cute",
+      "Dino"
+    ]
+  },
+  {
+    "id": "p49",
+    "category": "Deodorant",
+    "name": "Nivea Fresh Energy Antibacterial 72H Anti-Perspirant Roll-On",
+    "size": "50 ml",
+    "price": 2200,
+    "variants": []
+  },
+  {
+    "id": "p50",
+    "category": "Fragrance",
+    "name": "Lasgidi Body Mist",
+    "size": "100 ml",
+    "price": 2500,
+    "variants": [
+      "Vanilla Crush",
+      "Candy Crush",
+      "Pinky Crush"
+    ]
+  },
+  {
+    "id": "p51",
+    "category": "Fragrance",
+    "name": "9am / 9pm Eau de Parfum",
+    "size": "50 ml",
+    "price": 7500,
+    "variants": [
+      "9am (blue)",
+      "9pm (black)",
+      "9am pour Femme (pink)"
+    ]
+  },
+  {
+    "id": "p52",
+    "category": "Deodorant",
+    "name": "TAG Ultra Dry Cool Breeze 48H Roll-On Deodorant",
+    "size": "",
+    "price": 1500,
+    "variants": []
+  },
+  {
+    "id": "p53",
+    "category": "Fragrance",
+    "name": "Touch Concentrated Perfume Oil",
+    "size": "5 ml",
+    "price": 1500,
+    "variants": [
+      "Pink Edition",
+      "Majestic Oud"
+    ]
+  },
+  {
+    "id": "p54",
+    "category": "Serum & Treatment",
+    "name": "The Ordinary Lactic Acid 10% + HA",
+    "size": "30 ml",
+    "price": 20000,
+    "variants": []
+  },
+  {
+    "id": "p55",
+    "category": "Fragrance",
+    "name": "Surrati Concentrated Roll-On Perfume Oil",
+    "size": "",
+    "price": 2200,
+    "variants": [
+      "Sugar Baby",
+      "Bushra",
+      "Black Oud"
+    ]
+  },
+  {
+    "id": "p56",
+    "category": "Serum & Treatment",
+    "name": "Anua Azelaic Acid 10+ Hyaluron Redness Soothing Serum",
+    "size": "30 ml",
+    "price": 21500,
+    "variants": []
+  },
+  {
+    "id": "p57",
+    "category": "Serum & Treatment",
+    "name": "The Ordinary Hyaluronic Acid 2% + B5",
+    "size": "30 ml",
+    "price": 20000,
+    "variants": []
+  },
+  {
+    "id": "p58",
+    "category": "Fragrance",
+    "name": "Suger Eau de Parfum",
+    "size": "30 ml",
+    "price": 6000,
+    "variants": [
+      "Suger Daddy",
+      "Suger Mummy"
+    ]
+  },
+  {
+    "id": "p59",
+    "category": "Deodorant",
+    "name": "Confetti London Wish Perfumed Deodorant Body Spray",
+    "size": "250 ml",
+    "price": 4000,
+    "variants": []
+  }
+]
