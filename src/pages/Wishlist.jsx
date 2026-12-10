@@ -7,7 +7,7 @@ export default function Wishlist({ onAdd }) {
   const { ids } = useWishlist();
   const list = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean);
   return (
-    <div className="px-4 pt-4" style={{ paddingBottom: "calc(var(--nav-h) + 1.5rem)" }}>
+    <div className="px-4 pt-4" style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-b) + 1.5rem)" }}>
       <h1 className="flex items-center gap-2.5 text-[1.4rem] font-bold"><span className="h-6 w-[5px] rounded-full bg-brand" />Wishlist</h1>
       {list.length === 0 ? (
         <div className="py-20 text-center">

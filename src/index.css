@@ -78,3 +78,6 @@ html.nav-hidden { --dock-b: var(--safe-b); }
   .page { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* the install pop-up sits above the bottom bar: give the end of the page extra room while it is showing */
+html.has-banner main { padding-bottom: 5.5rem; }

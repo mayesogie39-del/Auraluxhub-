@@ -27,7 +27,7 @@ export default function BottomNav({ path }) {
           const on = i === idx;
           return (
             <a key={p} href={href(p)} aria-current={on ? "page" : undefined} className={`relative flex flex-col items-center justify-center gap-1 text-[11.5px] ${on ? "font-bold text-brand" : "font-medium text-ink"}`}>
-              <Icon className="h-[25px] w-[25px]" strokeWidth={on ? 1.9 : 1.6} fill={on && p === "/" ? "currentColor" : "none"} />
+              <Icon className="h-[25px] w-[25px]" strokeWidth={on ? 1.9 : 1.6} fill="none" />
               {label}
               {on && <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-full bg-brand" />}
             </a>

@@ -13,7 +13,7 @@ export default function Cart({ cart }) {
   const saveNote = (v) => { setNote(v); try { localStorage.setItem(NOTE, v); } catch { /* ignore */ } };
 
   return (
-    <div className="px-4 pt-4" style={{ paddingBottom: "calc(var(--nav-h) + 6rem)" }}>
+    <div className="px-4 pt-4" style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-b) + 6rem)" }}>
       <div className="flex items-center justify-between pt-1">
         <h1 className="text-[1.4rem] font-bold">My Cart ({count})</h1>
         {items.length > 0 && <button onClick={clear} className="text-sm font-bold text-danger">Clear cart</button>}

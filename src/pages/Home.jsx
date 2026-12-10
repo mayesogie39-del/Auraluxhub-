@@ -29,7 +29,7 @@ export default function Home({ onAdd }) {
       <Shelf title="Body Lotions" to={href("/shop", { cat: "Body Lotion" })} items={inCat("Body Lotion")} onAdd={onAdd} />
       <Shelf title="Serums & Treatments" to={href("/shop", { cat: "Serum & Treatment" })} items={inCat("Serum & Treatment")} onAdd={onAdd} />
       <Shelf title="Fragrance" to={href("/shop", { cat: "Fragrance" })} items={inCat("Fragrance")} onAdd={onAdd} />
-      <footer className="mt-4 border-t border-line px-4 pb-6 pt-6 text-center text-xs text-mute">
+      <footer className="mt-4 border-t border-line px-4 pt-6 text-center text-xs text-mute" style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-b) + 1.5rem)" }}>
         <p className="font-display text-base font-semibold" style={{ color: "var(--brand-dark)" }}>Aura Luxe Hub</p>
         <p className="mt-1">{ADDRESS}</p>
         <p className="mt-3"><a className="underline" href={href("/reviews")}>Leave a review</a> · <a className="underline" href={href("/account")}>Contact us</a></p>

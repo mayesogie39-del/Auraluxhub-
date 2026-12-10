@@ -20,6 +20,11 @@ export default function InstallBanner({ navHidden }) {
     return () => clearTimeout(t);
   }, [canPrompt, ios, installed]);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle("has-banner", show);
+    return () => document.documentElement.classList.remove("has-banner");
+  }, [show]);
+
   const close = () => { setShow(false); setHelp(false); try { localStorage.setItem(KEY, String(Date.now())); } catch { /* ignore */ } };
   if (!show) return null;
 

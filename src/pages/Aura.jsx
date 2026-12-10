@@ -48,7 +48,7 @@ export default function Aura({ onAdd }) {
   };
 
   return (
-    <div className="pt-2" style={{ paddingBottom: "calc(var(--nav-h) + 6.5rem)" }}>
+    <div className="pt-2" style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-b) + 6.5rem)" }}>
       {/* soft burgundy glow melting into the page */}
       <div className="relative px-4 pb-5 pt-2">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-20 h-60 opacity-[.22]" style={{ background: "radial-gradient(60% 70% at 50% 0%, var(--accent-c), transparent 70%)" }} />

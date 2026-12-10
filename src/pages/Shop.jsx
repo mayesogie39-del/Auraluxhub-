@@ -42,7 +42,7 @@ export default function Shop({ query, onAdd }) {
 
   const inCat = cat !== "All";
   return (
-    <div className="px-4 pt-4" style={{ paddingBottom: "calc(var(--nav-h) + 1.5rem)" }}>
+    <div className="px-4 pt-4" style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-b) + 1.5rem)" }}>
       <div className="flex items-center gap-3">
         {inCat && <a href={href("/shop")} aria-label="Back to all products" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-pink-100 text-brand"><BackIcon className="h-5 w-5" /></a>}
         <h1 className="flex items-center gap-2.5 text-[1.4rem] font-bold leading-tight"><span className="h-6 w-[5px] rounded-full bg-brand" />{inCat ? cat : "Shop"}</h1>

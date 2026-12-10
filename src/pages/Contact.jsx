@@ -27,7 +27,7 @@ export default function Contact() {
   const inst = useInstall();
   const { ids } = useWishlist();
   return (
-    <div className="px-4 pt-4" style={{ paddingBottom: "calc(var(--nav-h) + 2rem)" }}>
+    <div className="px-4 pt-4" style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-b) + 2rem)" }}>
       <h1 className="flex items-center gap-2.5 text-[1.4rem] font-bold"><span className="h-6 w-[5px] rounded-full bg-brand" />Account & contact</h1>
 
       <div className="mt-4 rounded-3xl bg-pink-100 p-5">

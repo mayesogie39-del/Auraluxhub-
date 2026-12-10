@@ -38,7 +38,7 @@ export default function Product({ id, onAdd }) {
   const row = "flex items-center justify-between gap-4 border-b border-line py-3.5";
 
   return (
-    <div style={{ paddingBottom: "calc(var(--nav-h) + 5.5rem)" }}>
+    <div style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-b) + 5.5rem)" }}>
       <div className="flex items-center justify-between px-4 pt-3">
         <a href={href("/shop")} onClick={(e) => { if (window.history.length > 1) { e.preventDefault(); window.history.back(); } }} aria-label="Back" className="grid h-10 w-10 place-items-center rounded-full bg-pink-100 text-brand"><BackIcon className="h-5 w-5" /></a>
         <div className="flex gap-2">
