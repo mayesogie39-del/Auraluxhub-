@@ -26,7 +26,7 @@ export function AnnouncementBar() {
 export function Header({ count, wishCount, onMenu }) {
   return (
     <header className="sticky z-40 border-b border-line bg-white" style={{ top: "env(safe-area-inset-top, 0px)" }}>
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2.5">
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2">
         <a href={href("/")} aria-label="Aura Luxe Hub home"><Logo /></a>
         <div className="flex items-center gap-4 text-ink">
           <a href={href("/shop", { focus: "search" })} aria-label="Search" className="grid h-9 w-7 place-items-center"><SearchIcon className="h-[23px] w-[23px]" strokeWidth={1.7} /></a>
