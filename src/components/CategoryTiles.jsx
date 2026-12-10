@@ -11,7 +11,7 @@ const tiles = [
 
 export default function CategoryTiles() {
   return (
-    <section className="px-4 pt-4">
+    <section className="px-4 pt-3">
       <div className="grid grid-cols-6 gap-2">
         {tiles.map((t) => (
           <a key={t.cat} href={href("/shop", { cat: t.cat })} className="flex flex-col items-center gap-1.5 text-center">

@@ -22,7 +22,7 @@ export default function Home({ onAdd }) {
     <div>
       <Hero onAdd={onAdd} />
       <CategoryTiles />
-      <div className="pt-4"><Shelf title="Featured Products" to={href("/shop")} items={featured()} onAdd={onAdd} /></div>
+      <div className="pt-1"><Shelf title="Featured Products" to={href("/shop")} items={featured()} onAdd={onAdd} /></div>
       <TrustStrip />
       <PromoBanner />
       <Shelf title="New Arrivals" to={href("/shop")} items={[...products].reverse().slice(0, 9)} onAdd={onAdd} />

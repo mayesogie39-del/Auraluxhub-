@@ -34,13 +34,13 @@ export default function ProductCard({ p, onAdd, className = "" }) {
         </button>
       </div>
       <a href={href(`/product/${p.id}`)} className="mt-2 block flex-1">
-        <h3 className="line-clamp-2 min-h-[2.6em] text-[12px] font-medium leading-[1.3]">{p.name}{p.size ? ` (${p.size.replace(/\s+/g, "")})` : ""}</h3>
+        <h3 className="line-clamp-2 min-h-[2.6em] text-[12.5px] font-medium leading-[1.3]">{p.name}{p.size ? ` (${p.size.replace(/\s+/g, "")})` : ""}</h3>
         <p className="mt-1.5 flex flex-nowrap items-baseline gap-x-1 whitespace-nowrap">
-          <span className="text-[13px] font-bold">{naira(p.price)}</span>
-          {off > 0 && <s className="text-[10px] text-mute">{naira(p.oldPrice)}</s>}
+          <span className="text-[14px] font-bold">{naira(p.price)}</span>
+          {off > 0 && <s className="text-[10.5px] text-mute">{naira(p.oldPrice)}</s>}
         </p>
       </a>
-      <button onClick={add} className="mt-2 flex min-h-[2.3rem] items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-brand px-1 text-[10.5px] font-semibold text-white active:opacity-90">
+      <button onClick={add} className="mt-2 flex min-h-[2.5rem] items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-brand px-1 text-[11px] font-semibold text-white active:opacity-90">
         {added ? <CheckIcon className="h-3.5 w-3.5" /> : <CartIcon className="h-3.5 w-3.5" strokeWidth={1.8} />}
         {added ? "Added" : hasOptions ? "Options" : "Add to Cart"}
       </button>
