@@ -11,6 +11,8 @@
   --accent-shadow: rgba(122, 15, 46, .28);
   --badge: #7a0f2e; --danger: #d92d4a; --ok: #16a34a;
   --nav-h: 66px;
+  /* space under the bottom bar: the phone's home-bar area minus 22px (the bar and its labels sit lower on the screen) */
+  --safe-b: max(calc(env(safe-area-inset-bottom, 0px) - 22px), 0px);
 }
 
 @theme inline {

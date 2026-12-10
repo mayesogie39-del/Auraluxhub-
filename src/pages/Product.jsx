@@ -91,7 +91,7 @@ export default function Product({ id, onAdd }) {
 
       {related.length > 0 && <Shelf title="You may also like" to={href("/shop", { cat: product.category })} items={related} onAdd={onAdd} />}
 
-      <div className="fixed inset-x-0 z-30 border-t border-line bg-white px-4 py-3" style={{ bottom: "calc(var(--nav-h) + env(safe-area-inset-bottom, 0px))" }}>
+      <div className="fixed inset-x-0 z-30 border-t border-line bg-white px-4 py-3" style={{ bottom: "calc(var(--nav-h) + var(--safe-b))" }}>
         <div className="mx-auto flex max-w-3xl gap-3">
           <a href={href("/cart")} aria-label="Go to cart" className="btn btn-outline !px-4"><CartIcon className="h-5 w-5" /></a>
           <button onClick={add} className="btn btn-primary flex-1">{added ? "Added to cart" : `Add to Cart · ${naira(product.price * qty)}`}</button>

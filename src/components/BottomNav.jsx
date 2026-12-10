@@ -21,7 +21,7 @@ function indexOf(path) {
 export default function BottomNav({ path }) {
   const i = indexOf(path);
   return (
-    <nav aria-label="Main" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white">
+    <nav aria-label="Main" style={{ paddingBottom: "var(--safe-b)" }} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white">
       <div className="mx-auto grid max-w-3xl grid-cols-5" style={{ height: "var(--nav-h)" }}>
         {tabs.map(({ path: p, label, Icon }, idx) => {
           const on = i === idx;

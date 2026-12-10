@@ -25,7 +25,7 @@ export default function InstallBanner({ navHidden }) {
 
   return (
     <div role="dialog" aria-label="Install Aura Luxe Hub" className="fixed inset-x-0 z-50 border-t border-line bg-page px-4 py-3 transition-[bottom] duration-200"
-      style={{ bottom: navHidden ? "env(safe-area-inset-bottom)" : "calc(var(--nav-h) + env(safe-area-inset-bottom))" }}>
+      style={{ bottom: navHidden ? "env(safe-area-inset-bottom)" : "calc(var(--nav-h) + var(--safe-b))" }}>
       <div className="mx-auto flex max-w-3xl items-center gap-3">
         <img src="icons/icon-192.png" alt="" width="44" height="44" className="h-11 w-11 shrink-0 rounded-[22%]" />
         <div className="min-w-0 flex-1">
