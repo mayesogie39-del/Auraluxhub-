@@ -6,7 +6,7 @@ import { BackIcon, UploadIcon, ChevronIcon, LayersIcon, TagIcon, RulerIcon, Shap
 import Img from "../../components/Img.jsx";
 
 const DRAFT = "aura-admin-draft";
-const EMPTY = { name: "", category: "", price: "", size: "", variants: [] };
+const EMPTY = { name: "", category: "", price: "", oldPrice: "", size: "", variants: [], featured: false };
 
 function Row({ Icon, label, value, required, onClick }) {
   return (
@@ -24,7 +24,7 @@ function Row({ Icon, label, value, required, onClick }) {
 export default function ProductForm({ product, categories, preview, busy, progress, onSave, onCancel, onDelete }) {
   const editing = !!product;
   const [f, setF] = useState(() => {
-    if (product) return { name: product.name, category: product.category, price: String(product.price), size: product.size || "", variants: [...(product.variants || [])] };
+    if (product) return { name: product.name, category: product.category, price: String(product.price), oldPrice: product.oldPrice ? String(product.oldPrice) : "", size: product.size || "", variants: [...(product.variants || [])], featured: !!product.featured };
     try { return { ...EMPTY, ...(JSON.parse(localStorage.getItem(DRAFT) || "null") || {}) }; } catch { return EMPTY; }
   });
   const [photo, setPhoto] = useState(null); // { base64, preview }
@@ -55,7 +55,8 @@ export default function ProductForm({ product, categories, preview, busy, progre
     if (!f.name.trim()) return setError("Enter the product name.");
     if (!f.category.trim()) return setError("Choose a category.");
     if (!(Number(f.price) > 0)) return setError("Enter the price.");
-    onSave({ ...f, name: f.name.trim(), category: f.category.trim(), size: f.size.trim(), price: Number(f.price) }, photo);
+    if (f.oldPrice && Number(f.oldPrice) <= Number(f.price)) return setError("The old price must be higher than the price, or leave it empty.");
+    onSave({ ...f, name: f.name.trim(), category: f.category.trim(), size: f.size.trim(), price: Number(f.price), oldPrice: Number(f.oldPrice) || 0 }, photo);
   };
 
   const shown = photo?.preview || preview;
@@ -101,9 +102,19 @@ export default function ProductForm({ product, categories, preview, busy, progre
         <div className="mt-1">
           <Row Icon={LayersIcon} label="Category" value={f.category || "Required"} required={!f.category} onClick={() => setSub("category")} />
           <Row Icon={TagIcon} label="Price" value={f.price ? naira(f.price) : "Required"} required={!f.price} onClick={() => setSub("price")} />
+          <Row Icon={TagIcon} label="Old price (shows a discount badge)" value={f.oldPrice ? `${naira(f.oldPrice)} (was)` : "None (optional)"} onClick={() => setSub("oldPrice")} />
           <Row Icon={RulerIcon} label="Size" value={f.size || "Not set (optional)"} onClick={() => setSub("size")} />
           <Row Icon={ShapesIcon} label="Options (scents, types)" value={f.variants.length ? `${f.variants.length} option${f.variants.length > 1 ? "s" : ""}` : "None yet (optional)"} onClick={() => setSub("variants")} />
         </div>
+
+        <button type="button" role="switch" aria-checked={f.featured} onClick={() => set("featured", !f.featured)} className="flex w-full items-center gap-4 border-b border-line py-4 text-left">
+          <ShapesIcon className="h-5 w-5 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[13px] text-mute">Show in "Featured Products" on the home page</span>
+            <span className="block text-[1.05rem] font-bold">{f.featured ? "Yes" : "No"}</span>
+          </span>
+          <span className={`relative h-7 w-12 rounded-full transition-colors ${f.featured ? "bg-brand" : "bg-mute/40"}`}><span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${f.featured ? "left-[22px]" : "left-0.5"}`} /></span>
+        </button>
 
         {editing && (
           <button type="button" onClick={onDelete} className="mt-6 flex items-center gap-2 text-sm font-bold text-danger"><TrashIcon className="h-4 w-4" /> Delete this product</button>
@@ -121,6 +132,7 @@ export default function ProductForm({ product, categories, preview, busy, progre
 
       {sub === "category" && <CategoryPage value={f.category} categories={categories} onBack={() => setSub(null)} onPick={(c) => { set("category", c); setSub(null); }} />}
       {sub === "price" && <PricePage value={f.price} onBack={() => setSub(null)} onSave={(v) => { set("price", v); setSub(null); }} />}
+      {sub === "oldPrice" && <PricePage title="Old price" hint="The price before the discount. Leave it empty for no discount." value={f.oldPrice} optional onBack={() => setSub(null)} onSave={(v) => { set("oldPrice", v); setSub(null); }} />}
       {sub === "size" && <SizePage value={f.size} onBack={() => setSub(null)} onSave={(v) => { set("size", v); setSub(null); }} />}
       {sub === "variants" && <VariantsPage value={f.variants} onBack={() => setSub(null)} onSave={(v) => { set("variants", v); setSub(null); }} />}
     </div>
@@ -146,10 +158,10 @@ function CategoryPage({ value, categories, onBack, onPick }) {
   );
 }
 
-function PricePage({ value, onBack, onSave }) {
+function PricePage({ value, onBack, onSave, title = "Price", hint = "In naira", optional = false }) {
   const [v, setV] = useState(value);
   return (
-    <SubPage title="Price" hint="In naira" onBack={onBack} onSave={() => onSave(v)} saveDisabled={!(Number(v) > 0)}>
+    <SubPage title={title} hint={hint} onBack={onBack} onSave={() => onSave(v)} saveDisabled={!optional && !(Number(v) > 0)}>
       <p className="text-[2.4rem] font-extrabold leading-none">{v ? naira(v) : "₦0"}</p>
       <input autoFocus inputMode="numeric" value={v} onChange={(e) => setV(e.target.value.replace(/\D/g, "").slice(0, 9))} placeholder="Type the price, e.g. 15000" className="field mt-5" aria-label="Price in naira" />
     </SubPage>

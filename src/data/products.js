@@ -85,6 +85,8 @@ const clean = (p) => ({
   size: String(p.size || ""),
   price: Number(p.price) || 0,
   variants: Array.isArray(p.variants) ? p.variants.map(String).filter(Boolean) : [],
+  oldPrice: Number(p.oldPrice) > Number(p.price) ? Number(p.oldPrice) : 0, // price before a discount (optional)
+  featured: !!p.featured,                                                  // show in "Featured Products" on the home page
   v: p.v ? String(p.v) : "",
 });
 

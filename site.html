@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#f5f7fa" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#7a0f2e" />
+    <meta name="color-scheme" content="light" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -12,28 +12,13 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Aura Luxe" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <script>
-      /* apply the saved theme before first paint so there is no flash */
-      (function () {
-        try {
-          var p = localStorage.getItem("aura-theme") || "auto";
-          var t = p === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : p;
-          document.documentElement.setAttribute("data-theme", t);
-          var bg = { light: "#f5f7fa", dark: "#1c1f24", black: "#000000" }[t];
-          document.querySelector('meta[name="theme-color"]').setAttribute("content", bg);
-        } catch (e) {}
-      })();
-    </script>
-    <style>
-      html{background:#f5f7fa}html[data-theme=dark]{background:#1c1f24}html[data-theme=black]{background:#000}
-      body{margin:0;font-family:Inter,system-ui,sans-serif}
-      html{touch-action:manipulation;-webkit-text-size-adjust:100%}
-    </style>
+
+    <style>html{background:#fff}body{margin:0;font-family:Poppins,system-ui,sans-serif}html{touch-action:manipulation;-webkit-text-size-adjust:100%}</style>
     <meta name="description" content="Aura Luxe Hub: skincare, body care and fragrance in Lagos. Order on WhatsApp." />
     <title>Aura Luxe Hub | Skincare & Body Care</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
       <script>
       /* behave like an app: no pinch zoom (iOS Safari ignores the viewport rule); double-tap zoom is off via touch-action */
       ["gesturestart", "gesturechange", "gestureend"].forEach(function (e) {

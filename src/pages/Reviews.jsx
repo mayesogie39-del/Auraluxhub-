@@ -13,10 +13,10 @@ export default function Reviews() {
     setName(""); setText(""); setRating(5);
   };
   return (
-    <div className="px-4" style={{ paddingBottom: "calc(var(--nav-h) + 2rem)" }}>
+    <div className="px-4 pt-4" style={{ paddingBottom: "calc(var(--nav-h) + 2rem)" }}>
       <div className="flex items-center gap-3 pt-1">
         <a href={href("/contact")} aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full border border-line"><BackIcon className="h-5 w-5" /></a>
-        <h1 className="text-[1.6rem] font-extrabold">Leave a review</h1>
+        <h1 className="text-[1.4rem] font-bold">Leave a review</h1>
       </div>
       <p className="mt-2 text-sm text-mute">Your review goes straight to us on WhatsApp.</p>
       <form onSubmit={submit} className="mt-5 space-y-4">

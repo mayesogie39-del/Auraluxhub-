@@ -1,13 +1,14 @@
-import SectionHead from "./SectionHead.jsx";
-import Tile from "./Tile.jsx";
+import SectionTitle from "./SectionTitle.jsx";
+import ProductCard from "./ProductCard.jsx";
 
-// Sideways shelf of small flat tiles, fading at the right edge.
-export default function Shelf({ title, to, items }) {
+// A sideways row of product cards; three show at a time on a phone.
+export default function Shelf({ title, to, items, onAdd }) {
+  if (!items.length) return null;
   return (
-    <section className="py-5">
-      <SectionHead title={title} to={to} />
-      <div className="no-scrollbar fade-r flex snap-x scroll-pl-4 gap-3.5 overflow-x-auto pb-1 pl-4 pr-8">
-        {items.map((p) => <Tile key={p.id} p={p} className="w-[8.6rem] shrink-0 snap-start" />)}
+    <section className="py-3">
+      <SectionTitle title={title} to={to} />
+      <div className="no-scrollbar flex snap-x scroll-pl-4 gap-2.5 overflow-x-auto px-4 pb-2 pt-0.5">
+        {items.map((p) => <ProductCard key={p.id} p={p} onAdd={onAdd} className="w-[calc((100%-2rem-1.25rem)/3)] shrink-0 snap-start" />)}
       </div>
     </section>
   );

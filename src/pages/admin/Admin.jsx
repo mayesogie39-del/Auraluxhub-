@@ -59,7 +59,7 @@ export default function Admin() {
       const v = photo ? Date.now().toString(36) : editing?.v || "";
       if (photo) { setProgress("Uploading photo…"); await savePhoto(auth.token, id, photo.base64, `admin: photo for ${fields.name}`); }
       setProgress("Saving product…");
-      const record = { id, category: fields.category, name: fields.name, size: fields.size, price: fields.price, variants: fields.variants, ...(v ? { v } : {}) };
+      const record = { id, category: fields.category, name: fields.name, size: fields.size, price: fields.price, ...(fields.oldPrice ? { oldPrice: fields.oldPrice } : {}), variants: fields.variants, ...(fields.featured ? { featured: true } : {}), ...(v ? { v } : {}) };
       const next = await updateProducts(auth.token, (cur) => {
         const i = cur.findIndex((p) => p.id === id);
         if (i >= 0) { const copy = [...cur]; copy[i] = record; return copy; }

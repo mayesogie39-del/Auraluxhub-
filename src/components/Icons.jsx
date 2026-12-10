@@ -2,7 +2,7 @@
 import { createElement } from "react";
 import {
   House, LayoutGrid, ShoppingBag, Sparkles, MessageCircle, Search, ArrowRight, ArrowLeft, ChevronRight,
-  ChevronDown, Plus, Minus, MapPin, Star, Check, Share2, Trash2, Sun, Moon, Contrast, Smartphone, Send, X, Download, Tag, Layers, Ruler, Shapes, UploadCloud, Lock, LogOut, Pencil, KeyRound, Eye, ShieldCheck,
+  ChevronDown, Plus, Minus, MapPin, Star, Check, Share2, Trash2, Sun, Moon, Contrast, Smartphone, Send, X, Download, Tag, Layers, Ruler, Shapes, UploadCloud, Lock, LogOut, Pencil, KeyRound, Eye, ShieldCheck, Truck, Heart, User, Menu, Headset, CreditCard,
 } from "lucide-react";
 
 const wrap = (C) => (p) => createElement(C, { strokeWidth: 1.6, ...p });
@@ -41,3 +41,9 @@ export const PencilIcon = wrap(Pencil);
 export const KeyIcon = wrap(KeyRound);
 export const EyeIcon = wrap(Eye);
 export const ShieldIcon = wrap(ShieldCheck);
+export const HeartIcon = wrap(Heart);
+export const UserIcon = wrap(User);
+export const MenuIcon = wrap(Menu);
+export const HeadsetIcon = wrap(Headset);
+export const CardIcon = wrap(CreditCard);
+export const TruckIcon = wrap(Truck);
