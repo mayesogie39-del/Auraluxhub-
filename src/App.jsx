@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import useCart from "./hooks/useCart.js";
 import { useRoute } from "./lib/router.js";
 import { SafeStrip, AnnouncementBar, Header, MenuSheet } from "./components/Chrome.jsx";
@@ -19,6 +19,24 @@ export default function App() {
   const cart = useCart();
   const { path, query } = useRoute();
   const [menu, setMenu] = useState(false);
+
+  // Hide the bottom bar while the page is moving; bring it back a moment after scrolling stops.
+  useEffect(() => {
+    const root = document.getElementById("root");
+    if (!root) return;
+    let timer, last = root.scrollTop;
+    const html = document.documentElement;
+    const on = () => {
+      const y = root.scrollTop;
+      if (Math.abs(y - last) < 3) return;
+      last = y;
+      html.classList.add("nav-hidden");
+      clearTimeout(timer);
+      timer = setTimeout(() => html.classList.remove("nav-hidden"), 260);
+    };
+    root.addEventListener("scroll", on, { passive: true });
+    return () => { root.removeEventListener("scroll", on); clearTimeout(timer); html.classList.remove("nav-hidden"); };
+  }, []);
 
   // the admin page is a separate, plain screen: no shop bars
   if (path.startsWith("/admin")) {

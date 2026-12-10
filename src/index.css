@@ -12,7 +12,9 @@
   --badge: #7a0f2e; --danger: #d92d4a; --ok: #16a34a;
   --nav-h: 66px;
   /* space under the bottom bar: the phone's home-bar area minus 22px (the bar and its labels sit lower on the screen) */
-  --safe-b: max(calc(env(safe-area-inset-bottom, 0px) - 22px), 0px);
+  --safe-b: max(calc(env(safe-area-inset-bottom, 0px) - 28px), 0px);
+  /* where the bars that sit on top of the bottom bar start; they drop down with it while scrolling */
+  --dock-b: calc(var(--nav-h) + var(--safe-b));
 }
 
 @theme inline {
@@ -42,6 +44,12 @@ body { @apply bg-page font-sans text-ink antialiased; margin: 0; -webkit-tap-hig
 img { -webkit-user-drag: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* While the page is scrolling, the bottom bar slides away; when scrolling stops it comes back (class set in App.jsx). */
+nav[aria-label="Main"] { transition: transform .22s ease; }
+html.nav-hidden nav[aria-label="Main"] { transform: translateY(105%); }
+html.nav-hidden { --dock-b: var(--safe-b); }
+.dock { bottom: var(--dock-b); transition: bottom .22s ease; }
 
 /* Pages fade only (200ms). */
 .page { animation: page-fade .2s ease both; }
