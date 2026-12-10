@@ -73,7 +73,7 @@ export default function Shop({ query, onAdd }) {
       {list.length === 0 ? (
         <p className="py-20 text-center text-mute">No products match your search.</p>
       ) : (
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
           {list.slice(0, shown).map((p) => <ProductCard key={p.id} p={p} onAdd={onAdd} />)}
         </div>
       )}

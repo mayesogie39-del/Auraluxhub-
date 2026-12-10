@@ -16,7 +16,7 @@ export default function Wishlist({ onAdd }) {
           <a href={href("/shop")} className="btn btn-primary mt-5">Browse products</a>
         </div>
       ) : (
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">{list.map((p) => <ProductCard key={p.id} p={p} onAdd={onAdd} />)}</div>
+        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">{list.map((p) => <ProductCard key={p.id} p={p} onAdd={onAdd} />)}</div>
       )}
     </div>
   );
