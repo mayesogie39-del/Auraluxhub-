@@ -46,7 +46,7 @@ export default function Admin() {
 
   const onUnlocked = (token, email) => { setAuth({ token, email }); load(token); };
 
-  useEffect(() => { window.scrollTo(0, 0); }, [view.name]);
+  useEffect(() => { document.getElementById("root")?.scrollTo(0, 0); }, [view.name]);
 
   const flash = (m) => { setNotice(m); setTimeout(() => setNotice(""), 6000); };
 

@@ -32,7 +32,10 @@
   --color-danger: var(--danger);
 }
 
-html { scroll-behavior: auto; background: #fff; }
+/* App shell: the page itself never scrolls. #root is the one scrolling area, so the screen size is always the screen
+   size (no matter how short or long a page is) and the bottom bar can never be pushed up. */
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #fff; }
+#root { position: fixed; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
 body { @apply bg-page font-sans text-ink antialiased; margin: 0; -webkit-tap-highlight-color: transparent; }
 img { -webkit-user-drag: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

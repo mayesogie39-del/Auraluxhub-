@@ -12,7 +12,7 @@ export function useRoute() {
   useEffect(() => {
     const on = () => {
       setRoute(parse());
-      window.scrollTo({ top: 0 });
+      document.getElementById("root")?.scrollTo({ top: 0 });
     };
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
