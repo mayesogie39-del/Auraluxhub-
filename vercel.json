@@ -1,7 +1,7 @@
 {
   "framework": null,
   "installCommand": "echo \"nothing to install\"",
-  "buildCommand": "mkdir -p out && cp -r index.html assets icons ui img data manifest.webmanifest sw.js out/",
+  "buildCommand": "mkdir -p out && cp -r index.html assets icons ui img data aura.webmanifest sw.js out/",
   "outputDirectory": "out",
   "headers": [
     { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
