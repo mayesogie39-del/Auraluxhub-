@@ -1,8 +1,8 @@
 /* Aura Luxe Hub service worker: lets the app install, open fast and work offline once visited.
    Bump VERSION when this file changes. Pages are network-first (updates arrive), built files and
    photos are cached. */
-const VERSION = "aura-v6";
-const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+const VERSION = "aura-v7";
+const SHELL = ["./", "manifest.webmanifest", "icons/aura-192.png", "icons/aura-512.png", "icons/aura-apple-180.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
