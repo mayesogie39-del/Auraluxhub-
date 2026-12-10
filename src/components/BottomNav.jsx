@@ -1,4 +1,4 @@
-import { HomeIcon, GridIcon, HeartIcon, UserIcon, ChatIcon } from "./Icons.jsx";
+import { HomeIcon, GridIcon, HeartIcon, UserIcon, AuraIcon } from "./Icons.jsx";
 import { href } from "../lib/router.js";
 
 const tabs = [
@@ -6,7 +6,7 @@ const tabs = [
   { path: "/shop", label: "Shop", Icon: GridIcon },
   { path: "/wishlist", label: "Wishlist", Icon: HeartIcon },
   { path: "/account", label: "Account", Icon: UserIcon },
-  { path: "/aura", label: "Chat Us", Icon: ChatIcon },
+  { path: "/aura", label: "Aura", Icon: AuraIcon },
 ];
 
 function indexOf(path) {
