@@ -3,8 +3,10 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { captureInstallPrompt } from "./lib/install.js";
 import { loadProducts } from "./data/products.js";
+import { watchForUpdates } from "./lib/updates.js";
 
 captureInstallPrompt();
+watchForUpdates();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
