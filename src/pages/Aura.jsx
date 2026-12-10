@@ -52,8 +52,7 @@ export default function Aura({ onAdd }) {
       {/* soft burgundy glow melting into the page */}
       <div className="relative px-4 pb-5 pt-2">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-20 h-60 opacity-[.22]" style={{ background: "radial-gradient(60% 70% at 50% 0%, var(--accent-c), transparent 70%)" }} />
-        <div className="relative flex items-center gap-3">
-          <Mark size={46} />
+        <div className="relative">
           <div>
             <h1 className="font-display text-[1.9rem] font-bold leading-none">Aura</h1>
             <p className="mt-1 text-sm text-mute">Your personal skincare guide</p>
