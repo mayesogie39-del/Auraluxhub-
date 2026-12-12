@@ -6,10 +6,10 @@ The page at `students/index.html` lets a student type their **registered email**
 
 1. Export the form responses as CSV (columns: Timestamp, Username (email), FULL NAME (SURNAME FIRST), GENDER, MATRIC NUMBER).
 2. Save the file somewhere **outside git** or as `tools/students/<anything>.csv` (that pattern is git-ignored, so it cannot be committed by accident).
-3. From the repo root run:
+3. From the repo root run (you can list several sheets; students in more than one are merged by email, and the last file wins):
 
    ```
-   node tools/students/build.mjs tools/students/responses.csv
+   node tools/students/build.mjs tools/students/old-form.csv tools/students/new-form.csv
    ```
 
    It prints how many students it read and stops with an error if an email appears twice.
@@ -28,3 +28,8 @@ Never commit the CSV. Never paste the list into chat or an issue.
 ## How the lock works (for engineers)
 
 Record id = SHA-256 of `xenia|id|` + lowercase email. Key = PBKDF2-SHA256 (300000 iterations) of `email|last3(alphanumeric matric)` with a per-record salt, then AES-GCM. Wrong tries slow down after 3. Honest limit: if someone knows a student's email, there are only 1000 possible 3-digit codes, so this is convenience protection, not bank-grade security.
+
+
+## Update (Dec 2026)
+
+Students can open their details with the last 3 characters of either their matric number or their DE/JAM registration number (a record is stored per number). The builder reads both the old form (Full name, Matric number) and the new form (First/Last/Middle name, Matric or DE Reg number, phone, WhatsApp).
