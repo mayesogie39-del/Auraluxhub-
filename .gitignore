@@ -1,3 +1,7 @@
 node_modules
 dist
 .DS_Store
+
+# student lists hold personal details: never commit them (the example file is fine)
+tools/students/*.csv
+!tools/students/example.csv

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<title>XENIA | Check your submitted details</title>
+<meta name="description" content="Check the details you submitted on the Xenia matric number form.">
+<link rel="icon" type="image/png" href="xenia-icon.png">
+<link rel="apple-touch-icon" href="xenia-icon.png">
+<!-- Link preview (WhatsApp, Facebook, X, iMessage ...): the picture has a solid white background -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xenia">
+<meta property="og:title" content="XENIA | Check your submitted details">
+<meta property="og:description" content="Check the details you submitted on the Xenia matric number form.">
+<meta property="og:url" content="https://mbbs-de-details.vercel.app/">
+<meta property="og:image" content="https://mbbs-de-details.vercel.app/xenia-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xenia logo on a white background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XENIA | Check your submitted details">
+<meta name="twitter:description" content="Check the details you submitted on the Xenia matric number form.">
+<meta name="twitter:image" content="https://mbbs-de-details.vercel.app/xenia-og.jpg">
+<style>
+  :root { --ink:#0b0b0b; --mute:#6b6b6b; --line:#e6e6e6; --gold:#dab51d; --gold-deep:#8a6b00; --bad:#b42318; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 26rem; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 34px) 24px calc(env(safe-area-inset-bottom) + 34px); }
+  .brand { text-align: center; }
+  .brand img { display: block; height: 132px; width: auto; margin: 0 auto; }
+  .rule { width: 46px; height: 3px; border-radius: 3px; background: var(--gold); margin: 20px auto 22px; }
+  h1 { margin: 0; text-align: center; font-size: 26px; line-height: 1.2; letter-spacing: -.01em; font-weight: 800; }
+  .lead { margin: 10px auto 0; max-width: 21rem; text-align: center; font-size: 14.5px; line-height: 1.55; color: var(--mute); }
+  .steps { list-style: none; counter-reset: s; margin: 26px 0 0; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 14px 40px; font-size: 14.5px; line-height: 1.5; color: #2b2b2b; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--gold); font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+  .steps u { text-decoration: none; font-weight: 800; border-bottom: 2px solid var(--gold); }
+  form { margin-top: 14px; }
+  label { display: block; margin: 22px 0 2px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); }
+  label:first-of-type { margin-top: 0; }
+  input { width: 100%; font: inherit; font-size: 17px; font-weight: 500; padding: 12px 0 11px; border: 0; border-bottom: 1.5px solid #cfcfcf; border-radius: 0; background: transparent; color: var(--ink); outline: none; }
+  input::placeholder { color: #a8a8a8; font-weight: 400; }
+  input:focus { border-bottom-color: var(--ink); box-shadow: 0 2px 0 -0.5px var(--gold); }
+  .err { margin-top: 18px; padding: 12px 0 12px 14px; border-left: 3px solid var(--bad); font-size: 14px; line-height: 1.5; color: var(--bad); }
+  button.go { width: 100%; margin-top: 28px; font: inherit; font-weight: 700; font-size: 16px; letter-spacing: .02em; padding: 16px; border: 0; border-radius: 10px; background: var(--ink); color: var(--gold); cursor: pointer; }
+  button.go:disabled { opacity: .55; }
+  .hint { margin: 14px 0 0; text-align: center; font-size: 12.5px; color: var(--mute); line-height: 1.5; }
+  .found { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); border-bottom: 3px solid var(--gold); padding-bottom: 3px; }
+  .result h2 { margin: 16px 0 4px; font-size: 22px; font-weight: 800; }
+  .result .sub { margin: 0 0 8px; color: var(--mute); font-size: 14px; }
+  .row { padding: 14px 0; border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  dt { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); }
+  dd { margin: 5px 0 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+  dl { margin: 0; }
+  button.link { background: none; border: 0; font: inherit; font-weight: 700; color: var(--ink); padding: 18px 0 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .hidden { display: none; }
+  footer { margin-top: 38px; text-align: center; font-size: 12.5px; color: var(--mute); line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <img src="xenia-logo.png" alt="Xenia" width="128" height="132">
+    <div class="rule"></div>
+  </div>
+
+  <section id="formView">
+    <h1>Check your submitted details</h1>
+    <p class="lead">See exactly what you filled in on the matric number form.</p>
+    <ol class="steps">
+      <li><b>Type the email</b> you used to register on the form.</li>
+      <li><b>Type the last 3 digits</b> of your matric number. Example: if your matric number is 210123<u>456</u>, type <u>456</u>.</li>
+      <li><b>Tap the black button</b> that says "Show my details".</li>
+    </ol>
+    <form id="f" autocomplete="off" novalidate>
+      <label for="email" style="margin-top:10px">Your registered email</label>
+      <input id="email" type="email" inputmode="email" autocapitalize="none" autocomplete="off" placeholder="name@example.com" required>
+      <label for="digits">Last 3 digits of your matric number</label>
+      <input id="digits" inputmode="text" autocapitalize="characters" autocomplete="off" maxlength="30" placeholder="e.g. 123" required>
+      <div class="err hidden" id="err" role="alert"></div>
+      <button class="go" id="go" type="submit">Show my details</button>
+    </form>
+    <p class="hint">Use the same email you used on the form. Only you can open your own details.</p>
+  </section>
+
+  <section class="result hidden" id="resView" aria-live="polite">
+    <span class="found">Details found</span>
+    <h2>What you submitted</h2>
+    <p class="sub">This is the information recorded from your form.</p>
+    <dl id="rows"></dl>
+    <button class="link" id="again" type="button">Check another record</button>
+  </section>
+
+  <footer>If any detail is wrong, please tell your course representative.</footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+
+const enc = new TextEncoder();
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const alnum = (s) => String(s).normalize("NFKD").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+const normEmail = (s) => String(s).trim().toLowerCase();
+const last3 = (s) => alnum(s).slice(-3); // works if they type just 3 digits or the whole matric number
+
+async function recordId(email) {
+  return hex(await crypto.subtle.digest("SHA-256", enc.encode("xenia|id|" + normEmail(email))));
+}
+async function deriveKey(email, digits, salt) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(normEmail(email) + "|" + last3(digits)), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: DATA.it, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+async function open(email, digits) {
+  const rec = DATA.recs[await recordId(email)];
+  if (!rec) return null;
+  try {
+    const key = await deriveKey(email, digits, b64(rec.s));
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(rec.iv) }, key, b64(rec.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  } catch { return null; }
+}
+
+const $ = (id) => document.getElementById(id);
+let failures = 0;
+
+function show(d) {
+  const rows = [["Full name", d.name], ["Matric number", d.matric], ["Email", d.email], ["Gender", d.gender], ["Submitted on", d.submitted]];
+  $("rows").innerHTML = "";
+  for (const [k, v] of rows) {
+    const row = document.createElement("div"); row.className = "row";
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v;   // text only, never HTML
+    row.append(dt, dd); $("rows").append(row);
+  }
+  $("formView").classList.add("hidden"); $("resView").classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("email").value, digits = $("digits").value;
+  const err = $("err"); err.classList.add("hidden");
+  if (!/^\S+@\S+\.\S+$/.test(email.trim()) || last3(digits).length < 3) {
+    err.textContent = "Please enter the email you registered with and the last 3 digits of your matric number."; err.classList.remove("hidden"); return;
+  }
+  const btn = $("go"); btn.disabled = true; btn.textContent = "Checking…";
+  try {
+    if (failures >= 3) await new Promise((r) => setTimeout(r, Math.min(failures, 8) * 1500)); // slows down guessing
+    const d = await open(email, digits);
+    if (d) { failures = 0; show(d); }
+    else {
+      failures++;
+      err.textContent = "We couldn't find a record with those details. Check that you used the same email as on the form and that the 3 digits are the last ones of your matric number.";
+      err.classList.remove("hidden");
+    }
+  } catch {
+    err.textContent = "Something went wrong. Please try again."; err.classList.remove("hidden");
+  } finally { btn.disabled = false; btn.textContent = "Show my details"; }
+});
+
+$("again").addEventListener("click", () => {
+  $("f").reset(); $("rows").innerHTML = "";
+  $("resView").classList.add("hidden"); $("formView").classList.remove("hidden"); $("email").focus();
+});
+</script>
+</body>
+</html>
