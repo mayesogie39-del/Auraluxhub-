@@ -1,7 +1,7 @@
 /* Aura Luxe Hub service worker: lets the app install, open fast and work offline once visited.
    Bump VERSION when this file changes. Pages are network-first (updates arrive), built files and
    photos are cached. */
-const VERSION = "aura-v8";
+const VERSION = "aura-v9";
 const SHELL = ["./", "aura.webmanifest", "icons/aura-192.png", "icons/aura-512.png", "icons/aura-apple-180.png"];
 
 self.addEventListener("install", (e) => {
@@ -22,6 +22,9 @@ self.addEventListener("fetch", (e) => {
 
   // the page itself: network first so new versions show up, cached copy when offline
   if (req.mode === "navigate") {
+    // only the shop's own pages are handled here; other pages in this folder (like /students/) load normally from the network
+    const root = new URL("./", self.location).pathname;
+    if (url.pathname !== root && url.pathname !== root + "index.html") return;
     e.respondWith(
       fetch(req.url, { cache: "no-store" }).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put("./", copy)); return res; })
         .catch(() => caches.match("./"))
