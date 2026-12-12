@@ -74,14 +74,14 @@
     <p class="lead">See exactly what you filled in on the matric number form.</p>
     <ol class="steps">
       <li><b>Type the email</b> you used to register on the form.</li>
-      <li><b>Type the last 3 characters</b> (letters or numbers) of your matric number, or of your DE / JAM registration number if you have no matric number yet. Example: if it is 2026000000<u>00ABC</u>, type <u>ABC</u>.</li>
+      <li><b>Type the last 3 digits</b> of your matric number. Example: if your matric number is 210123<u>456</u>, type <u>456</u>.</li>
       <li><b>Tap the black button</b> that says "Show my details".</li>
     </ol>
     <form id="f" autocomplete="off" novalidate>
       <label for="email" style="margin-top:10px">Your registered email</label>
       <input id="email" type="email" inputmode="email" autocapitalize="none" autocomplete="off" placeholder="name@example.com" required>
-      <label for="digits">Last 3 characters of your matric / registration number</label>
-      <input id="digits" inputmode="text" autocapitalize="characters" autocomplete="off" maxlength="30" placeholder="e.g. ABC" required>
+      <label for="digits">Last 3 digits of your matric number</label>
+      <input id="digits" inputmode="text" autocapitalize="characters" autocomplete="off" maxlength="30" placeholder="e.g. 123" required>
       <div class="err hidden" id="err" role="alert"></div>
       <button class="go" id="go" type="submit">Show my details</button>
     </form>
@@ -119,6 +119,7 @@ async function deriveKey(email, digits, salt) {
 async function open(email, digits) {
   let list = DATA.recs[await recordId(email)];
   if (!list) return null;
+  if (list.pending) return { pending: true }; // details are saved, but no matric number is on file yet
   if (!Array.isArray(list)) list = [list]; // a student can have several records, one per number they can use
   for (const rec of list) {
     try {
@@ -151,16 +152,19 @@ $("f").addEventListener("submit", async (e) => {
   const email = $("email").value, digits = $("digits").value;
   const err = $("err"); err.classList.add("hidden");
   if (!/^\S+@\S+\.\S+$/.test(email.trim()) || last3(digits).length < 3) {
-    err.textContent = "Please enter the email you registered with and the last 3 characters of your matric / registration number."; err.classList.remove("hidden"); return;
+    err.textContent = "Please enter the email you registered with and the last 3 digits of your matric number."; err.classList.remove("hidden"); return;
   }
   const btn = $("go"); btn.disabled = true; btn.textContent = "Checking…";
   try {
     if (failures >= 3) await new Promise((r) => setTimeout(r, Math.min(failures, 8) * 1500)); // slows down guessing
     const d = await open(email, digits);
-    if (d) { failures = 0; show(d); }
+    if (d && d.pending) {
+      err.textContent = "Your details are saved, but your matric number is not on file yet. Please check back once it has been added.";
+      err.classList.remove("hidden");
+    } else if (d) { failures = 0; show(d); }
     else {
       failures++;
-      err.textContent = "We couldn't find a record with those details. Check that you used the same email as on the form and that the 3 characters are the last ones of your matric or registration number.";
+      err.textContent = "We couldn't find a record with those details. Check that you used the same email as on the form and that the 3 digits are the last ones of your matric number.";
       err.classList.remove("hidden");
     }
   } catch {

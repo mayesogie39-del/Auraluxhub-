@@ -32,4 +32,4 @@ Record id = SHA-256 of `xenia|id|` + lowercase email. Key = PBKDF2-SHA256 (30000
 
 ## Update (Dec 2026)
 
-Students can open their details with the last 3 characters of either their matric number or their DE/JAM registration number (a record is stored per number). The builder reads both the old form (Full name, Matric number) and the new form (First/Last/Middle name, Matric or DE Reg number, phone, WhatsApp).
+Only the **matric number** opens a student's details (last 3 digits). A DE/JAM registration number never opens anything. A student with no matric number yet is still on the page (their details are stored) but sees a "please wait" message until a sheet with their matric number is built. The builder reads both the old form (Full name, Matric number) and the new form (First/Last/Middle name, Matric or DE Reg number, phone, WhatsApp). Any plain number of up to 10 digits is treated as a matric number.

@@ -4,8 +4,9 @@
 //
 // Students who appear in more than one sheet (same email) are merged into one record; when two sheets
 // disagree, the LATER file wins, so list the newest sheet last. Each student's details are locked with a key
-// made from their email + the last 3 characters of ONE of their numbers (matric number or DE/JAM registration
-// number), so the published page holds only scrambled data and the student can open it with either number.
+// made from their email + the last 3 characters of their MATRIC number, so the published page holds only scrambled
+// data. A DE/JAM registration number never opens anything; a student with no matric number yet sees a please-wait
+// message until a sheet that contains their matric number is built.
 // The CSVs are never published: keep them outside git.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash, pbkdf2Sync, randomBytes, createCipheriv } from "node:crypto";
@@ -70,11 +71,13 @@ for (const file of files) {
 
 const recs = {}; let n = 0, multi = 0;
 for (const s of students) {
-  const codes = [...new Set([s.d.matric, s.d.reg].filter(Boolean).map(last3))];
-  if (codes.length > 1) multi++;
+  // Only the MATRIC number opens a student's details. Students with no matric number yet get a "please wait" record.
+  const codes = s.d.matric ? [last3(s.d.matric)] : [];
+  if (!codes.length) multi++;
   for (const m of s.mails) {
     const id = createHash("sha256").update("xenia|id|" + m).digest("hex");
     if (recs[id]) { console.error(`Two different students share the email ${m}. Fix the sheets and try again.`); process.exit(1); }
+    if (!codes.length) { recs[id] = { pending: true }; continue; }
     recs[id] = codes.map((code) => {
       const salt = randomBytes(16), iv = randomBytes(12);
       const key = pbkdf2Sync(m + "|" + code, salt, IT, 32, "sha256");
@@ -87,4 +90,4 @@ for (const s of students) {
 }
 const template = readFileSync(new URL("./template.html", import.meta.url), "utf8");
 writeFileSync(new URL("../../students/index.html", import.meta.url), template.replace("__DATA__", JSON.stringify({ it: IT, recs })));
-console.log(`Done: ${rowsRead} form rows merged into ${n} students (${multi} can open with either of two numbers). Now commit students/index.html and push.`);
+console.log(`Done: ${rowsRead} form rows merged into ${n} students (${multi} have no matric number yet and will see a please-wait message). Now commit students/index.html and push.`);
