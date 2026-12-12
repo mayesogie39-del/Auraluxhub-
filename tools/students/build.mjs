@@ -36,33 +36,54 @@ function parseCSV(text) {
 const files = process.argv.slice(2);
 if (!files.length) { console.error("Usage: node tools/students/build.mjs sheet1.csv [sheet2.csv ...]"); process.exit(1); }
 
-const students = []; const byEmail = new Map(); let rowsRead = 0;
+const students = []; const byEmail = new Map(); const byNum = new Map(); let rowsRead = 0, merged = 0;
+const okMail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 for (const file of files) {
-  const [header, ...data] = parseCSV(readFileSync(file, "utf8").replace(/^﻿/, ""));
+  const [header, ...data] = parseCSV(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
   const find = (re) => header.findIndex((h) => re.test(h));
   const need = (i, label) => { if (i < 0) { console.error(`${file}: could not find the "${label}" column. Columns found: ${header.join(" | ")}`); process.exit(1); } return i; };
-  const iTime = need(find(/timestamp/i), "Timestamp");
-  const iMail = need(find(/user\s*name/i) >= 0 ? find(/user\s*name/i) : find(/e-?mail/i), "Username / Email");
-  const iGender = need(find(/gender|sex/i), "Gender");
+  const iTime = find(/timestamp/i);
+  const iMails = header.map((h, i) => (/user\s*name|e-?mail/i.test(h) ? i : -1)).filter((i) => i >= 0); // every email column; the first is the main one
+  need(iMails.length ? 0 : -1, "Username / Email");
+  const iGender = find(/gender|sex/i);
   const iNum = need(find(/matric|reg/i), "Matric / DE Reg number");
   const iFull = find(/full\s*name/i), iFirst = find(/first\s*name/i), iLast = find(/last\s*name|surname/i), iMid = find(/middle\s*name/i);
   if (iFull < 0 && (iFirst < 0 || iLast < 0)) need(-1, "Full name (or First + Last name)");
-  const iAlt = find(/e-?mail\s*address/i), iPhone = find(/phone/i), iWa = find(/whats\s*app/i);
+  const iPhone = find(/phone/i), iWa = find(/whats\s*app/i);
   const cell = (r, i) => (i >= 0 ? tidy(r[i]) : "");
   const seenHere = new Set();
   for (const r of data) {
-    const email = cell(r, iMail), num = cell(r, iNum);
-    if (!email || !num) { console.warn(`${file}: skipped a row with no email or number`); continue; }
-    if (seenHere.has(normEmail(email))) { console.error(`${file}: two rows use the same email (${email}). Remove one and try again.`); process.exit(1); }
-    seenHere.add(normEmail(email)); rowsRead++;
-    const mails = [...new Set([email, cell(r, iAlt)].filter(Boolean).map(normEmail))];
-    const hit = mails.map((m) => byEmail.get(m)).find((x) => x !== undefined);
+    const num = cell(r, iNum);
+    const mails = [...new Set(iMails.map((i) => normEmail(cell(r, i))).filter(okMail))];
+    if (!mails.length || !num) { console.warn(`${file}: skipped a row with no usable email or number`); continue; }
+    if (seenHere.has(mails[0])) { console.error(`${file}: two rows use the same email (${mails[0]}). Remove one and try again.`); process.exit(1); }
+    seenHere.add(mails[0]); rowsRead++;
+    // Same student if they share any email OR the same matric number with a student already read.
+    const key = isMatric(num) ? alnum(num) : "";
+    const hits = [...new Set([...mails.map((m) => byEmail.get(m)), key ? byNum.get(key) : undefined].filter((x) => x !== undefined))];
+    if (hits.length > 1) {
+      // Two records that share an email are the same person (e.g. a student whose matric number has since been issued).
+      // Merge them, unless they carry two different matric numbers: then stop, because they are different people.
+      const matrics = new Set(hits.map((h) => students[h].d.matric).filter(Boolean).map(alnum));
+      if (matrics.size > 1) { console.error(`${file}: row ${rowsRead} joins two students who have different matric numbers. Fix the sheets and try again.`); process.exit(1); }
+      const [keep, ...rest] = hits;
+      for (const h of rest) {
+        for (const m of students[h].mails) { students[keep].mails.add(m); byEmail.set(m, keep); }
+        students[keep].d = { ...students[h].d, ...students[keep].d };
+        for (const [k, v] of byNum) if (v === h) byNum.set(k, keep);
+        students[h] = null; merged++;
+      }
+    }
+    const hit = hits[0];
     const s = hit !== undefined ? students[hit] : { mails: new Set(), d: {} };
     if (hit === undefined) students.push(s);
-    mails.forEach((m) => { s.mails.add(m); byEmail.set(m, students.indexOf(s)); });
+    const idx = students.indexOf(s);
+    mails.forEach((m) => { s.mails.add(m); byEmail.set(m, idx); });
+    if (key) byNum.set(key, idx);
     const name = iFull >= 0 ? cell(r, iFull) : [cell(r, iLast), cell(r, iFirst), cell(r, iMid)].filter(Boolean).join(" ").toUpperCase();
     const set = (k, v) => { if (v) s.d[k] = v; };
-    set("name", name); set("email", cell(r, iAlt) || email);
+    const shown = normEmail(cell(r, iMails[iMails.length - 1]));
+    set("name", name); set("email", okMail(shown) ? shown : mails[0]);
     set("gender", cell(r, iGender).replace(/^./, (c) => c.toUpperCase()).replace(/(?<=.)./g, (c) => c.toLowerCase()));
     set(isMatric(num) ? "matric" : "reg", num);
     set("phone", cell(r, iPhone)); set("whatsapp", cell(r, iWa)); set("submitted", cell(r, iTime));
@@ -70,7 +91,7 @@ for (const file of files) {
 }
 
 const recs = {}; let n = 0, multi = 0;
-for (const s of students) {
+for (const s of students.filter(Boolean)) {
   // Only the MATRIC number opens a student's details. Students with no matric number yet get a "please wait" record.
   const codes = s.d.matric ? [last3(s.d.matric)] : [];
   if (!codes.length) multi++;
@@ -90,4 +111,4 @@ for (const s of students) {
 }
 const template = readFileSync(new URL("./template.html", import.meta.url), "utf8");
 writeFileSync(new URL("../../students/index.html", import.meta.url), template.replace("__DATA__", JSON.stringify({ it: IT, recs })));
-console.log(`Done: ${rowsRead} form rows merged into ${n} students (${multi} have no matric number yet and will see a please-wait message). Now commit students/index.html and push.`);
+console.log(`Done: ${rowsRead} form rows merged into ${n} students (${merged} records joined because they shared an email) (${multi} have no matric number yet and will see a please-wait message). Now commit students/index.html and push.`);

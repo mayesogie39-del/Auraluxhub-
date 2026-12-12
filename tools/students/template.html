@@ -71,7 +71,7 @@
 
   <section id="formView">
     <h1>Check your submitted details</h1>
-    <p class="lead">See exactly what you filled in on the matric number form.</p>
+    <p class="lead">See the details we have for you.</p>
     <ol class="steps">
       <li><b>Type the email</b> you used to register on the form.</li>
       <li><b>Type the last 3 digits</b> of your matric number. Example: if your matric number is 210123<u>456</u>, type <u>456</u>.</li>
@@ -135,7 +135,7 @@ const $ = (id) => document.getElementById(id);
 let failures = 0;
 
 function show(d) {
-  const rows = [["Full name", d.name]].concat(d.matric ? [["Matric number", d.matric]] : [], d.reg ? [["DE / JAM registration number", d.reg]] : [], [["Email", d.email], ["Gender", d.gender]], d.phone ? [["Phone number", d.phone]] : [], d.whatsapp ? [["WhatsApp number", d.whatsapp]] : [], [["Submitted on", d.submitted]]);
+  const rows = [["Full name", d.name]].concat(d.matric ? [["Matric number", d.matric]] : [], d.reg ? [["DE / JAM registration number", d.reg]] : [], [["Email", d.email], ["Gender", d.gender]], d.phone ? [["Phone number", d.phone]] : [], d.whatsapp ? [["WhatsApp number", d.whatsapp]] : [], d.submitted ? [["Submitted on", d.submitted]] : []);
   $("rows").innerHTML = "";
   for (const [k, v] of rows) {
     const row = document.createElement("div"); row.className = "row";
