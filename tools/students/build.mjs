@@ -70,6 +70,7 @@ for (const file of files) {
       for (const h of rest) {
         for (const m of students[h].mails) { students[keep].mails.add(m); byEmail.set(m, keep); }
         students[keep].d = { ...students[h].d, ...students[keep].d };
+        for (const c of students[h].codes || []) (students[keep].codes ||= new Set()).add(c);
         for (const [k, v] of byNum) if (v === h) byNum.set(k, keep);
         students[h] = null; merged++;
       }
@@ -86,6 +87,7 @@ for (const file of files) {
     set("name", name); set("email", okMail(shown) ? shown : mails[0]);
     set("gender", cell(r, iGender).replace(/^./, (c) => c.toUpperCase()).replace(/(?<=.)./g, (c) => c.toLowerCase()));
     set(isMatric(num) ? "matric" : "reg", num);
+    if (isMatric(num)) (s.codes ||= new Set()).add(last3(num)); // a student who gave two matric numbers can open the page with either
     set("phone", cell(r, iPhone)); set("whatsapp", cell(r, iWa)); set("submitted", cell(r, iTime));
   }
 }
@@ -93,7 +95,7 @@ for (const file of files) {
 const recs = {}; let n = 0, multi = 0;
 for (const s of students.filter(Boolean)) {
   // Only the MATRIC number opens a student's details. Students with no matric number yet get a "please wait" record.
-  const codes = s.d.matric ? [last3(s.d.matric)] : [];
+  const codes = s.d.matric ? [...new Set([last3(s.d.matric), ...(s.codes || [])])] : [];
   if (!codes.length) multi++;
   for (const m of s.mails) {
     const id = createHash("sha256").update("xenia|id|" + m).digest("hex");
