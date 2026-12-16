@@ -520,3 +520,22 @@ html,body{overflow-x:clip}
   .p-vote{font-size:36vw;top:150px;left:4vw}
   .p-name{font-size:11vw;top:calc(150px + 32vw)}
 }
+/* v6: portrait flyer (phones) */
+.paper::after{content:"";position:absolute;left:0;right:0;bottom:44px;height:38%;background:linear-gradient(transparent,rgba(42,13,13,.7));z-index:2;pointer-events:none}
+@media (max-aspect-ratio:1/1){
+  .paper{background:radial-gradient(circle at 70% 55%,#b98258,#8a5c3d 55%,#5e3d27)}
+  .p-top{top:84px;left:5vw;font-size:10px}
+  .p-top img{width:34px;height:34px}
+  .p-vote{top:min(128px,15vh);left:4vw;font-size:min(36vw,22vh);line-height:.8}
+  .p-name{top:calc(min(128px,15vh) + min(36vw,22vh)*.86);left:5vw;font-size:min(10.5vw,6.4vh);white-space:normal;line-height:1.02;z-index:3}
+  .p-photo{z-index:1;height:min(66vh,128vw);width:auto;right:-6vw;bottom:44px}
+  .p-words{z-index:3;left:5vw;bottom:calc(44px + 3.5vh);font-size:min(3.6vw,2.2vh);letter-spacing:.08em}
+  .p-words li{margin-top:.5em}
+  .p-cta{display:none}
+}
+@media (max-aspect-ratio:1/1){
+  .p-vote{top:calc(122px + 1.5vh);font-size:min(33vw,19vh);line-height:.82}
+  .p-name{top:calc(122px + 1.5vh + min(33vw,19vh)*.9);font-size:min(9.4vw,5.6vh);white-space:nowrap}
+  .p-name br{display:none}
+  .p-photo{height:min(50vh,104vw);right:-4vw}
+}
