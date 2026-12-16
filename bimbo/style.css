@@ -539,3 +539,15 @@ html,body{overflow-x:clip}
   .p-name br{display:none}
   .p-photo{height:min(50vh,104vw);right:-4vw}
 }
+/* v7: hero on phones, no overlaps */
+@media (max-width:860px){
+  .hero{padding-top:80px}
+  .seal{width:56px;height:56px}
+  .eyebrow{margin-top:14px;font-size:.6rem;letter-spacing:.1em;line-height:1.5;max-width:340px}
+  .eyebrow em{display:inline;margin:0}
+  .eyebrow em::before{content:" \00b7  "}
+  .vote-word{top:calc(80px + 56px + 82px);font-size:min(31vw,19svh)}
+  .hero-photo{width:min(80vw,46svh);bottom:112px}
+}
+@media (max-width:860px){.hero::before{height:150px}.eyebrow{margin-top:30px}.vote-word{top:calc(80px + 56px + 98px)}}
+@media (max-width:860px){.eyebrow em::before{content:none}}
