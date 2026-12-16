@@ -131,10 +131,10 @@
     var t0 = null, flown = false;
     function step(t) {
       t0 = t0 || t; var ms = t - t0;
-      var rise = ease(clamp(ms / 1300)), open = ease(clamp((ms - 1100) / 1500)), lit = ease(clamp((ms - 2300) / 1100)), zoom = ease(clamp((ms - 3600) / 900));
+      var rise = ease(clamp(ms / 1300)), open = ease(clamp((ms - 1100) / 1500)), lit = ease(clamp((ms - 2300) / 1100)), zoom = 0;
       lapPose(rise, open, lit, zoom);
-      if (ms > 4500 && !flown) { flown = true; fly(); }
-      if (ms < 7000) requestAnimationFrame(step); else { unlock(); lapState = 2; }
+      if (ms > 4300 && !flown) { flown = true; fly(); }
+      if (ms < 5600) requestAnimationFrame(step); else { unlock(); lapState = 2; }
     }
     setTimeout(unlock, 9000);
     requestAnimationFrame(step);
@@ -148,16 +148,13 @@
     var ex = sr.width / 2 - W / 2, ey = sr.height / 2 - H / 2, es = Math.max(sr.width / W, sr.height / H) * 1.03;
     var T = function (x, y, rot, sc) { return "translate(" + x + "px," + y + "px) rotate(" + rot + "deg) scale(" + sc + ")"; };
     var anim = f.animate([
-      { transform: T(x0, y0, 0, sx), offset: 0 },
-      { transform: T(x0 + (ex - x0) * .12, y0 - 60, -9, Math.max(sx, .3) * 1.5), offset: .28 },
-      { transform: T(x0 + (ex - x0) * .55, y0 + (ey - y0) * .5 - 40, 6, es * .55), offset: .6 },
-      { transform: T(ex, ey, -2, es * .98), offset: .85 },
-      { transform: T(ex, ey, 0, es), offset: 1 }
-    ], { duration: 1700, easing: "cubic-bezier(.45,.05,.2,1)", fill: "forwards" });
-    cr.animate([{ opacity: .9 }, { opacity: .8, offset: .6 }, { opacity: 0 }], { duration: 1700, fill: "forwards" });
+      { transform: T(x0, y0, 0, sx) },
+      { transform: T(ex, ey, 0, es) }
+    ], { duration: 650, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
+    cr.animate([{ opacity: .9 }, { opacity: .8, offset: .6 }, { opacity: 0 }], { duration: 650, fill: "forwards" });
     bb.style.visibility = "hidden";
-    setTimeout(function () { showPaper(); }, 1450);
-    setTimeout(function () { f.style.transition = "opacity .5s"; f.style.opacity = 0; setTimeout(function () { f.remove(); }, 600); }, 1800);
+    setTimeout(function () { showPaper(); }, 560);
+    setTimeout(function () { f.style.transition = "opacity .5s"; f.style.opacity = 0; setTimeout(function () { f.remove(); }, 600); }, 900);
   }
   function laptop() {
     if (!hq || lapState === 2) return;
